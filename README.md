@@ -1,54 +1,77 @@
+---
+title: Automated Essay Scoring
+emoji: 📝
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Aplikasi AES — S3 Residual LMF
 
-Streamlit app for the S3-only Automated Essay Scoring model.
+Aplikasi penilaian esai otomatis menggunakan model S3 Residual LMF.
 
-## Model source
+## Sumber model
 
-Private Hugging Face repository: \`Mahasena/AES-LMF\`.
+Model disimpan secara privat di Hugging Face Model Hub: \`Mahasena/AES-LMF\`.
 
-Required files in the model repository:
+File yang dibutuhkan:
 - \`model_final_refit.pt\`
 - \`configuration.json\`
 - \`complete.json\`
 
-The app downloads the checkpoint and metadata at runtime. Encoder weights are loaded from the exact Hugging Face model revisions pinned in \`configuration.json\`.
+Aplikasi mengunduh checkpoint dan metadata saat pertama kali dijalankan. Encoder dimuat dari revision persis yang ditetapkan di \`configuration.json\`.
 
-## Run locally
+## Arsitektur deployment
 
-Python 3.10–3.12 is recommended.
+- Source code utama: GitHub \`MalikHariyanto/Aplikasi-AES\`, branch \`main\`.
+- Hosting aplikasi: Hugging Face Spaces (Docker).
+- Checkpoint model: Hugging Face Model Hub, repository privat \`Mahasena/AES-LMF\`.
+- Sinkronisasi source code dari GitHub ke Space dilakukan melalui GitHub Actions.
+
+## Konfigurasi Hugging Face Space
+
+Tambahkan Secret:
+- \`HF_TOKEN\`: token Read yang hanya memiliki akses ke \`Mahasena/AES-LMF\`.
+
+Tambahkan Variable (atau gunakan nilai default aplikasi):
+- \`HF_REPO_ID\`: \`Mahasena/AES-LMF\`.
+
+## Input
+
+1. Soal.
+2. Kunci jawaban / jawaban acuan.
+3. Jawaban siswa.
+
+Rubrik tidak dimasukkan ke encoder; rubrik digunakan sebagai acuan kategori skor.
+
+## Output
+
+Empat prediksi skor kontinu yang dikonversi ke kategori rubrik terdekat setelah clipping:
+- Isi: 0–4.
+- Organisasi: 0–2.
+- Kebahasaan: 0–2.
+- Mekanik: 0–2.
+
+Jumlah skor kategori merupakan penjumlahan empat aspek.
+
+## Menjalankan secara lokal
+
+Python 3.11 direkomendasikan.
 
 \`\`\`bash
 pip install -r requirements.txt
 streamlit run app.py
 \`\`\`
 
-Create \`.streamlit/secrets.toml\` locally (do not commit it):
+Buat \`.streamlit/secrets.toml\` lokal dan jangan commit file tersebut:
 
 \`\`\`toml
 HF_REPO_ID = "Mahasena/AES-LMF"
 HF_TOKEN = "hf_your_read_token"
 \`\`\`
 
-On Streamlit Community Cloud, add the same values under App settings → Secrets.
+## Catatan validasi
 
-## Inputs
-
-1. Question
-2. Reference answer
-3. Student answer
-
-The rubric descriptions are retained in model configuration as display/evaluation context; rubric text is not passed as an encoder input.
-
-## Outputs
-
-Four independent continuous model predictions, converted to the nearest valid rubric category after clipping to the valid range:
-- Isi: 0–4
-- Organisasi: 0–2
-- Kebahasaan: 0–2
-- Mekanik: 0–2
-
-The total is the sum of the four category scores.
-
-## Important
-
-This is an initial deployment prototype. Validate numerical parity against the original Colab notebook using approved, anonymized test cases before using it for real assessment. The app does not persist student submissions.
+Ini adalah prototipe deployment awal. Kesesuaian numerik hasil prediksi harus diuji terhadap notebook Colab dengan contoh uji yang telah dianonimkan sebelum digunakan untuk penilaian nyata. Aplikasi tidak menyimpan jawaban siswa secara permanen.
