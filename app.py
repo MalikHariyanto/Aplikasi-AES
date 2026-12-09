@@ -721,6 +721,11 @@ def render_results_panel():
 # ---------------------------------------------------------------------
 init_session()
 
+
+def go_to_assessment():
+    st.session_state["aes_page"] = "Penilaian Esai"
+
+
 with st.sidebar:
     st.markdown(
         """
@@ -744,6 +749,7 @@ with st.sidebar:
             "Informasi Model",
         ],
         index=1,
+        key="aes_page",
         label_visibility="visible",
     )
     st.divider()
@@ -822,27 +828,25 @@ if page == "Dashboard":
             st.caption(
                 "Masukkan soal, jawaban acuan, dan jawaban siswa secara langsung."
             )
-            if st.button(
+            st.button(
                 "Buka input manual",
                 type="primary",
                 use_container_width=True,
                 key="dashboard_manual",
-            ):
-                st.session_state["aes_navigation_target"] = "Penilaian Esai"
-                st.rerun()
+                on_click=go_to_assessment,
+            )
     with card_cols[1]:
         with st.container(border=True):
             st.markdown("#### 📄 Upload file")
             st.caption(
                 "Unggah dokumen soal, jawaban acuan, dan beberapa jawaban siswa."
             )
-            if st.button(
+            st.button(
                 "Buka upload file",
                 use_container_width=True,
                 key="dashboard_upload",
-            ):
-                st.session_state["aes_navigation_target"] = "Penilaian Esai"
-                st.rerun()
+                on_click=go_to_assessment,
+            )
 
     if history:
         st.write("")
