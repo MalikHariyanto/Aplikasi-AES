@@ -35,6 +35,14 @@ TRAIT_LABELS = {
 st.markdown(
     """
     <style>
+    .block-container {
+        max-width: 1480px;
+        padding-top: 1.6rem;
+        padding-bottom: 3rem;
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
     :root {
         --aes-ink: #173B37;
         --aes-muted: #667873;
@@ -65,9 +73,15 @@ st.markdown(
         background: rgba(251, 250, 246, .82);
     }
 
-    [data-testid="stSidebar"] {
+    section[data-testid="stSidebar"] {
+        width: 258px !important;
+        min-width: 258px !important;
         background: linear-gradient(180deg, #F0F7F2 0%, #F7F5ED 100%);
         border-right: 1px solid #E3EBE5;
+    }
+
+    section[data-testid="stSidebar"] > div {
+        width: 258px !important;
     }
 
     [data-testid="stSidebar"] > div:first-child {
@@ -202,6 +216,266 @@ st.markdown(
         max-width: 310px;
     }
 
+    .aes-empty-art {
+        position: relative;
+        width: 190px;
+        height: 165px;
+        margin: 0 auto 17px;
+        display: grid;
+        place-items: center;
+    }
+
+    .aes-empty-halo {
+        position: absolute;
+        width: 160px;
+        height: 120px;
+        border-radius: 50%;
+        background: #E7F5EF;
+        transform: rotate(-12deg);
+    }
+
+    .aes-empty-document {
+        position: relative;
+        width: 88px;
+        height: 112px;
+        border: 4px solid #12A897;
+        border-radius: 13px;
+        background: #FFFFFF;
+        padding: 22px 12px 10px;
+        box-shadow: 0 12px 24px rgba(8, 127, 115, .10);
+    }
+
+    .aes-empty-document span {
+        display: block;
+        height: 5px;
+        border-radius: 6px;
+        background: #78CFC0;
+        margin-bottom: 11px;
+    }
+
+    .aes-empty-document span:nth-child(2) { width: 80%; }
+    .aes-empty-document span:nth-child(3) { width: 92%; }
+    .aes-empty-document span:nth-child(4) { width: 62%; }
+
+    .aes-empty-chart {
+        position: absolute;
+        right: 23px;
+        bottom: 10px;
+        width: 57px;
+        height: 57px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        color: #FFFFFF;
+        font-size: 27px;
+        font-weight: 800;
+        background: linear-gradient(145deg, #FFB12B, #F28C28);
+        box-shadow: 0 9px 18px rgba(242, 140, 40, .22);
+    }
+
+    .aes-result-heading {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 2px 0 16px;
+        border-bottom: 1px solid #EDF1EC;
+        margin-bottom: 16px;
+    }
+
+    .aes-result-heading-icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        flex: 0 0 48px;
+        border-radius: 14px;
+        color: #087F73;
+        font-size: 25px;
+        background: linear-gradient(145deg, #E2F5EE, #F2F8EF);
+    }
+
+    .aes-result-heading-title {
+        color: #173B37;
+        font-size: 1.16rem;
+        line-height: 1.2;
+        font-weight: 800;
+    }
+
+    .aes-result-heading-subtitle {
+        color: #71817B;
+        font-size: .78rem;
+        margin-top: 4px;
+    }
+
+    .aes-total-card {
+        padding: 19px 20px;
+        border: 1px solid #DDEDE4;
+        border-radius: 16px;
+        background: linear-gradient(115deg, #E8F5EF 0%, #F7FAF5 72%, #FFF1DE 100%);
+        margin: 2px 0 14px;
+    }
+
+    .aes-total-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .aes-total-label {
+        color: #52736A;
+        font-size: .78rem;
+        font-weight: 750;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    .aes-total-note {
+        color: #789088;
+        font-size: .76rem;
+        margin-top: 5px;
+    }
+
+    .aes-total-score {
+        color: #075B55;
+        font-size: 2.55rem;
+        line-height: 1;
+        font-weight: 800;
+        white-space: nowrap;
+        letter-spacing: -.04em;
+    }
+
+    .aes-total-score small {
+        color: #789088;
+        font-size: 1rem;
+        font-weight: 650;
+        letter-spacing: 0;
+    }
+
+    .aes-score-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        margin: 0 0 14px;
+    }
+
+    .aes-score-card {
+        min-width: 0;
+        padding: 14px 14px 12px;
+        border: 1px solid #E4EEE7;
+        border-radius: 14px;
+        background: #FFFFFF;
+    }
+
+    .aes-score-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 7px;
+    }
+
+    .aes-score-label {
+        color: #54736B;
+        font-size: .82rem;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+    }
+
+    .aes-score-value {
+        color: #173B37;
+        font-size: 1.75rem;
+        line-height: 1.2;
+        font-weight: 750;
+        margin-top: 9px;
+        letter-spacing: -.03em;
+    }
+
+    .aes-score-value small {
+        color: #81938C;
+        font-size: .9rem;
+        font-weight: 600;
+        letter-spacing: 0;
+    }
+
+    .aes-score-track {
+        height: 6px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #EDF4EF;
+        margin-top: 12px;
+    }
+
+    .aes-score-track span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #087F73, #55BFA9);
+    }
+
+    .aes-score-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 5px;
+        margin-top: 8px;
+        color: #82938D;
+        font-size: .68rem;
+    }
+
+    .aes-detail-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: .78rem;
+        color: #36564F;
+        margin: 3px 0 7px;
+    }
+
+    .aes-detail-table th {
+        padding: 9px 8px;
+        text-align: left;
+        color: #607B73;
+        font-weight: 700;
+        background: #F3F8F4;
+        border-bottom: 1px solid #E3ECE5;
+    }
+
+    .aes-detail-table td {
+        padding: 9px 8px;
+        border-bottom: 1px solid #EDF1ED;
+    }
+
+    .aes-detail-table td:nth-child(n+2),
+    .aes-detail-table th:nth-child(n+2) {
+        text-align: right;
+    }
+
+    .aes-batch-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 2px 0 15px;
+    }
+
+    .aes-batch-stat {
+        min-width: 0;
+        padding: 12px 10px;
+        border: 1px solid #E5EEE8;
+        border-radius: 12px;
+        background: #F8FBF8;
+    }
+
+    .aes-batch-stat-label {
+        color: #71817B;
+        font-size: .7rem;
+        line-height: 1.3;
+    }
+
+    .aes-batch-stat-value {
+        color: #173B37;
+        font-size: 1.35rem;
+        font-weight: 800;
+        margin-top: 5px;
+    }
+
     div[data-testid="stVerticalBlockBorderWrapper"] {
         border-color: var(--aes-border);
         border-radius: 16px;
@@ -286,13 +560,63 @@ st.markdown(
         background: #0B8B7D;
     }
 
-    button[data-baseweb="tab"] {
-        color: #63766F;
-        font-weight: 650;
+    .stTabs [data-baseweb="tab-list"] {
+        display: flex;
+        gap: 5px;
+        padding: 5px;
+        border-radius: 13px;
+        background: #E7F3ED;
+        border-bottom: 0;
     }
 
-    button[data-baseweb="tab"][aria-selected="true"] {
-        color: #087F73;
+    .stTabs button[data-baseweb="tab"] {
+        flex: 1;
+        justify-content: center;
+        min-height: 43px;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 10px;
+        color: #476A61;
+        font-weight: 700;
+        background: transparent;
+    }
+
+    .stTabs button[data-baseweb="tab"][aria-selected="true"] {
+        color: #FFFFFF;
+        background: linear-gradient(115deg, #087F73, #075B55);
+        box-shadow: 0 4px 10px rgba(8, 127, 115, .14);
+    }
+
+    .stTabs [data-baseweb="tab-highlight"],
+    .stTabs [data-baseweb="tab-border"] {
+        display: none;
+    }
+
+    div[class*="st-key-nav_"] button {
+        justify-content: flex-start;
+        text-align: left;
+        padding-left: 16px;
+        min-height: 43px;
+        border-radius: 10px;
+    }
+
+    div[class*="st-key-nav_"] button[kind="primary"] {
+        color: #FFFFFF;
+        background: linear-gradient(110deg, #0A9A89, #087F73);
+        border: 1px solid #087F73;
+        box-shadow: 0 6px 15px rgba(8, 127, 115, .14);
+    }
+
+    div[class*="st-key-nav_"] button[kind="secondary"] {
+        color: #365A52;
+        background: transparent;
+        border: 1px solid transparent;
+    }
+
+    div[class*="st-key-nav_"] button[kind="secondary"]:hover {
+        color: #075B55;
+        background: #E7F3ED;
+        border-color: #D9EAE1;
     }
 
     [data-testid="stDataFrame"] {
@@ -308,8 +632,23 @@ st.markdown(
     }
 
     @media (max-width: 850px) {
+        section[data-testid="stSidebar"],
+        section[data-testid="stSidebar"] > div {
+            width: 235px !important;
+            min-width: 235px !important;
+        }
         .aes-model-badge { margin-top: 10px; }
         .aes-empty { min-height: 220px; }
+        .aes-score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+        .aes-score-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+        .aes-score-card { padding: 11px 10px; }
+        .aes-score-value { font-size: 1.45rem; }
+        .aes-total-score { font-size: 2.1rem; }
+        .aes-batch-stats { gap: 5px; }
+        .aes-batch-stat { padding: 10px 7px; }
     }
     </style>
     """,
@@ -595,72 +934,136 @@ def render_single_result(record):
         st.error(record.get("error", "Penilaian gagal."))
         return
 
-    st.metric(
-        "Jumlah skor",
-        f'{prediction["total_category_score"]} / {prediction["maximum_total"]}',
+    total_score = prediction["total_category_score"]
+    maximum_total = prediction["maximum_total"]
+    st.markdown(
+        f"""
+        <div class="aes-total-card">
+            <div class="aes-total-top">
+                <div>
+                    <div class="aes-total-label">Jumlah skor</div>
+                    <div class="aes-total-note">Hasil prediksi model S3 Residual LMF</div>
+                </div>
+                <div class="aes-total-score">{total_score}<small> / {maximum_total}</small></div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    traits = prediction["traits"]
-    for start in range(0, len(traits), 2):
-        cols = st.columns(2)
-        for col, trait in zip(cols, traits[start : start + 2]):
-            with col:
-                label = TRAIT_LABELS.get(
-                    trait["trait"], trait["trait"].capitalize()
-                )
-                st.metric(
-                    label,
-                    f'{trait["category_score"]} / {trait["maximum"]}',
-                    help=f'Prediksi kontinu: {trait["continuous_score"]:.4f}',
-                )
-                st.progress(
-                    min(
-                        1.0,
-                        max(
-                            0.0,
-                            trait["category_score"] / max(1, trait["maximum"]),
-                        ),
-                    )
-                )
+    icon_map = {
+        "isi": "✦",
+        "organisasi": "▤",
+        "kebahasaan": "Aa",
+        "mekanik": "✓",
+    }
+    cards = []
+    detail_rows = []
 
-    detail = pd.DataFrame(
-        [
-            {
-                "Aspek": TRAIT_LABELS.get(
-                    trait["trait"], trait["trait"].capitalize()
-                ),
-                "Prediksi kontinu": round(trait["continuous_score"], 4),
-                "Skor kategori": trait["category_score"],
-                "Rentang": f'{trait["minimum"]}–{trait["maximum"]}',
-            }
-            for trait in traits
-        ]
+    for trait in prediction["traits"]:
+        trait_key = trait["trait"].lower()
+        label = TRAIT_LABELS.get(trait_key, trait["trait"].capitalize())
+        category_score = float(trait["category_score"])
+        maximum = max(1.0, float(trait["maximum"]))
+        minimum = float(trait["minimum"])
+        continuous = float(trait["continuous_score"])
+        percentage = min(100.0, max(0.0, category_score / maximum * 100.0))
+        icon = icon_map.get(trait_key, "•")
+
+        cards.append(
+            f"""
+            <div class="aes-score-card">
+                <div class="aes-score-card-top">
+                    <span class="aes-score-label">{label}</span>
+                    <span class="aes-score-label">{icon}</span>
+                </div>
+                <div class="aes-score-value">
+                    {trait["category_score"]}<small> / {trait["maximum"]}</small>
+                </div>
+                <div class="aes-score-track">
+                    <span style="width: {percentage:.1f}%"></span>
+                </div>
+                <div class="aes-score-foot">
+                    <span>Prediksi kontinu</span>
+                    <span>{continuous:.4f}</span>
+                </div>
+            </div>
+            """
+        )
+        detail_rows.append(
+            f"""
+            <tr>
+                <td>{label}</td>
+                <td>{continuous:.4f}</td>
+                <td>{trait["minimum"]}–{trait["maximum"]}</td>
+            </tr>
+            """
+        )
+
+    st.markdown(
+        '<div class="aes-score-grid">' + "".join(cards) + "</div>",
+        unsafe_allow_html=True,
     )
-    st.dataframe(detail, hide_index=True, use_container_width=True)
-    st.caption(
-        "Skor kategori merupakan kategori rubrik terdekat setelah prediksi "
-        "kontinu dibatasi pada rentang setiap aspek."
-    )
+
+    with st.expander("Lihat rincian prediksi model"):
+        st.markdown(
+            """
+            <table class="aes-detail-table">
+                <thead>
+                    <tr>
+                        <th>Aspek</th>
+                        <th>Prediksi kontinu</th>
+                        <th>Rentang</th>
+                    </tr>
+                </thead>
+                <tbody>
+            """
+            + "".join(detail_rows)
+            + """
+                </tbody>
+            </table>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.caption(
+            "Skor kategori dipilih dari kategori rubrik terdekat setelah "
+            "prediksi kontinu dibatasi pada rentang setiap aspek."
+        )
 
 
 def render_results_panel():
     with st.container(border=True):
         st.markdown(
-            '<div class="aes-section-title">Hasil Penilaian</div>',
+            """
+            <div class="aes-result-heading">
+                <div class="aes-result-heading-icon">▥</div>
+                <div>
+                    <div class="aes-result-heading-title">Hasil Penilaian</div>
+                    <div class="aes-result-heading-subtitle">
+                        Ringkasan hasil dari model S3 Residual LMF
+                    </div>
+                </div>
+            </div>
+            """,
             unsafe_allow_html=True,
         )
-        st.write("")
-        latest = st.session_state.get("aes_latest")
 
+        latest = st.session_state.get("aes_latest")
         if not latest:
             st.markdown(
                 """
                 <div class="aes-empty">
-                    <div class="aes-empty-icon">▤</div>
+                    <div class="aes-empty-art">
+                        <div class="aes-empty-halo"></div>
+                        <div class="aes-empty-document">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="aes-empty-chart">▥</div>
+                    </div>
                     <div class="aes-empty-title">Belum ada hasil penilaian</div>
                     <div class="aes-empty-copy">
-                        Masukkan data pada panel sebelah kiri, lalu proses
-                        penilaian untuk melihat hasil dari model S3 Residual LMF.
+                        Masukkan soal, jawaban acuan, dan jawaban siswa di panel
+                        sebelah kiri. Hasil penilaian akan muncul di sini.
                     </div>
                 </div>
                 """,
@@ -669,38 +1072,60 @@ def render_results_panel():
             return
 
         records = latest["records"]
-        successful = [r for r in records if r["prediction"] is not None]
+        successful = [record for record in records if record["prediction"] is not None]
         failed = len(records) - len(successful)
 
         if latest["mode"] == "Input manual":
             if successful:
-                st.caption("Mode: Input manual")
+                st.caption("INPUT MANUAL · 1 JAWABAN")
                 render_single_result(successful[0])
+            else:
+                st.error(records[0].get("error", "Penilaian gagal."))
         else:
-            cols = st.columns(3)
-            cols[0].metric("Dokumen", len(records))
-            cols[1].metric("Berhasil", len(successful))
-            cols[2].metric("Gagal", failed)
+            scores = [
+                record["prediction"]["total_category_score"]
+                for record in successful
+            ]
+            average_score = sum(scores) / len(scores) if scores else 0
+            success_rate = len(successful) / len(records) * 100 if records else 0
 
-            if successful:
-                scores = [
-                    r["prediction"]["total_category_score"] for r in successful
-                ]
-                cols = st.columns(2)
-                cols[0].metric("Rata-rata skor", f"{sum(scores) / len(scores):.2f} / 10")
-                cols[1].metric("Tingkat keberhasilan", f"{len(successful) / len(records) * 100:.0f}%")
-
-            st.dataframe(
-                result_summary_dataframe(records),
-                hide_index=True,
-                use_container_width=True,
+            st.markdown(
+                f"""
+                <div class="aes-batch-stats">
+                    <div class="aes-batch-stat">
+                        <div class="aes-batch-stat-label">Dokumen</div>
+                        <div class="aes-batch-stat-value">{len(records)}</div>
+                    </div>
+                    <div class="aes-batch-stat">
+                        <div class="aes-batch-stat-label">Berhasil</div>
+                        <div class="aes-batch-stat-value">{len(successful)}</div>
+                    </div>
+                    <div class="aes-batch-stat">
+                        <div class="aes-batch-stat-label">Gagal</div>
+                        <div class="aes-batch-stat-value">{failed}</div>
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
 
-            for record in records:
-                with st.expander(
-                    f'{record["file_name"]} · {record["status"]}'
-                ):
-                    if record["prediction"]:
+            if successful:
+                st.metric("Rata-rata skor", f"{average_score:.2f} / 10")
+                st.caption(f"Tingkat keberhasilan pemrosesan: {success_rate:.0f}%")
+
+            st.markdown("**Hasil per dokumen**")
+            for index, record in enumerate(records, start=1):
+                prediction = record["prediction"]
+                if prediction:
+                    expander_label = (
+                        f'{index}. {record["file_name"]}  ·  '
+                        f'{prediction["total_category_score"]}/10'
+                    )
+                else:
+                    expander_label = f'{index}. {record["file_name"]}  ·  Gagal'
+
+                with st.expander(expander_label):
+                    if prediction:
                         render_single_result(record)
                     else:
                         st.error(record.get("error", "Dokumen gagal diproses."))
@@ -726,6 +1151,12 @@ def go_to_assessment():
     st.session_state["aes_page"] = "Penilaian Esai"
 
 
+def set_page(target):
+    st.session_state["aes_page"] = target
+
+
+st.session_state.setdefault("aes_page", "Penilaian Esai")
+
 with st.sidebar:
     st.markdown(
         """
@@ -740,18 +1171,28 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
     st.divider()
-    page = st.radio(
-        "MENU",
-        [
-            "Dashboard",
-            "Penilaian Esai",
-            "Riwayat Penilaian",
-            "Informasi Model",
-        ],
-        index=1,
-        key="aes_page",
-        label_visibility="visible",
+    st.markdown(
+        '<div style="color:#71817B;font-size:.72rem;font-weight:750;'
+        'letter-spacing:.1em;margin:5px 0 9px;">MENU</div>',
+        unsafe_allow_html=True,
     )
+    page = st.session_state["aes_page"]
+    nav_items = [
+        ("Dashboard", "⌂", "nav_dashboard"),
+        ("Penilaian Esai", "✎", "nav_assessment"),
+        ("Riwayat Penilaian", "◷", "nav_history"),
+        ("Informasi Model", "⬡", "nav_model"),
+    ]
+    for label, symbol, key in nav_items:
+        st.button(
+            f"{symbol}   {label}",
+            key=key,
+            type="primary" if page == label else "secondary",
+            use_container_width=True,
+            on_click=set_page,
+            args=(label,),
+        )
+    page = st.session_state["aes_page"]
     st.divider()
     st.markdown("**Model yang digunakan**")
     st.markdown("S3 Residual LMF")
