@@ -1,77 +1,81 @@
----
-title: Automated Essay Scoring
-emoji: 📝
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 7860
-pinned: false
----
+# AES Workspace — S3 Residual LMF
 
-# Aplikasi AES — S3 Residual LMF
+Aplikasi Streamlit untuk penilaian esai otomatis menggunakan model S3 Residual LMF.
 
-Aplikasi penilaian esai otomatis menggunakan model S3 Residual LMF.
+## Arsitektur
 
-## Sumber model
+- Source code: GitHub \`MalikHariyanto/Aplikasi-AES\`, branch \`main\`.
+- Hosting aplikasi: Streamlit Community Cloud.
+- Model privat: Hugging Face Model Hub, repository \`Mahasena/AES-LMF\`.
+- Inferensi: \`inference.py\` dan \`model.py\`. Logika inferensi dan checkpoint penelitian tidak diubah oleh pembaruan UI ini.
 
-Model disimpan secara privat di Hugging Face Model Hub: \`Mahasena/AES-LMF\`.
+## Dua metode input
 
-File yang dibutuhkan:
-- \`model_final_refit.pt\`
-- \`configuration.json\`
-- \`complete.json\`
+### 1. Input manual
 
-Aplikasi mengunduh checkpoint dan metadata saat pertama kali dijalankan. Encoder dimuat dari revision persis yang ditetapkan di \`configuration.json\`.
+Pengguna memasukkan:
+- Soal.
+- Kunci jawaban / jawaban acuan.
+- Jawaban siswa.
 
-## Arsitektur deployment
+Sistem menilai satu jawaban menggunakan \`scorer.predict(question, reference, answer)\`.
 
-- Source code utama: GitHub \`MalikHariyanto/Aplikasi-AES\`, branch \`main\`.
-- Hosting aplikasi: Hugging Face Spaces (Docker).
-- Checkpoint model: Hugging Face Model Hub, repository privat \`Mahasena/AES-LMF\`.
-- Sinkronisasi source code dari GitHub ke Space dilakukan melalui GitHub Actions.
+### 2. Upload file
 
-## Konfigurasi Hugging Face Space
+Pengguna mengunggah:
+- Satu file soal.
+- Satu file kunci jawaban / jawaban acuan.
+- Satu atau beberapa file jawaban siswa.
 
-Tambahkan Secret:
-- \`HF_TOKEN\`: token Read yang hanya memiliki akses ke \`Mahasena/AES-LMF\`.
+Format yang didukung:
+- PDF digital yang memiliki lapisan teks.
+- DOCX.
+- TXT.
 
-Tambahkan Variable (atau gunakan nilai default aplikasi):
-- \`HF_REPO_ID\`: \`Mahasena/AES-LMF\`.
+Batas aplikasi:
+- Maksimal 20 MB per file.
+- Maksimal 100 MB untuk seluruh file dalam satu batch.
 
-## Input
-
-1. Soal.
-2. Kunci jawaban / jawaban acuan.
-3. Jawaban siswa.
-
-Rubrik tidak dimasukkan ke encoder; rubrik digunakan sebagai acuan kategori skor.
+PDF hasil scan/foto belum didukung karena OCR belum disediakan. Dokumen DOCX dibaca dari paragraf dan tabel. Setiap jawaban siswa diproses satu per satu dengan soal dan jawaban acuan yang sama.
 
 ## Output
 
-Empat prediksi skor kontinu yang dikonversi ke kategori rubrik terdekat setelah clipping:
+Empat prediksi skor kontinu dikonversi ke kategori rubrik terdekat setelah clipping:
 - Isi: 0–4.
 - Organisasi: 0–2.
 - Kebahasaan: 0–2.
 - Mekanik: 0–2.
 
-Jumlah skor kategori merupakan penjumlahan empat aspek.
+Jumlah skor kategori maksimum adalah 10.
 
-## Menjalankan secara lokal
+Hasil dapat diunduh sebagai Excel dengan sheet Ringkasan dan Rincian Skor. Riwayat penilaian di versi ini hanya tersimpan sementara selama sesi aplikasi berjalan, bukan database permanen.
 
-Python 3.11 direkomendasikan.
+## Konfigurasi Streamlit Community Cloud
 
-\`\`\`bash
-pip install -r requirements.txt
-streamlit run app.py
-\`\`\`
+Hubungkan repository ini ke Streamlit Community Cloud:
+- Repository: \`MalikHariyanto/Aplikasi-AES\`
+- Branch: \`main\`
+- Main file: \`app.py\`
+- Python: 3.11 direkomendasikan.
 
-Buat \`.streamlit/secrets.toml\` lokal dan jangan commit file tersebut:
+Tambahkan pada App settings → Secrets:
 
 \`\`\`toml
 HF_REPO_ID = "Mahasena/AES-LMF"
 HF_TOKEN = "hf_your_read_token"
 \`\`\`
 
-## Catatan validasi
+Gunakan token Hugging Face Read yang memiliki akses ke repository model privat. Jangan commit token ke GitHub.
 
-Ini adalah prototipe deployment awal. Kesesuaian numerik hasil prediksi harus diuji terhadap notebook Colab dengan contoh uji yang telah dianonimkan sebelum digunakan untuk penilaian nyata. Aplikasi tidak menyimpan jawaban siswa secara permanen.
+## Menjalankan secara lokal
+
+\`\`\`bash
+pip install -r requirements.txt
+streamlit run app.py
+\`\`\`
+
+Untuk lokal, buat \`.streamlit/secrets.toml\` dan jangan commit file tersebut.
+
+## Validasi
+
+Pembaruan ini menambahkan UI, ekstraksi dokumen, dan alur batch. Logika model pada \`inference.py\` dan \`model.py\` tidak diubah. Sebelum digunakan untuk penilaian nyata, bandingkan hasil aplikasi dengan notebook penelitian menggunakan input yang sama. Hasil model merupakan estimasi dan perlu ditinjau pendidik.
