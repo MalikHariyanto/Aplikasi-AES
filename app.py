@@ -10,6 +10,7 @@ from docx import Document
 from pypdf import PdfReader
 
 from inference import load_aes_inference
+from ui_results import result_html
 
 
 # ---------------------------------------------------------------------
@@ -19,7 +20,7 @@ st.set_page_config(
     page_title="AES Workspace | Penilaian Esai",
     page_icon="📝",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 MAX_FILE_BYTES = 20 * 1024 * 1024
@@ -307,147 +308,6 @@ st.markdown(
         margin-top: 4px;
     }
 
-    .aes-total-card {
-        padding: 19px 20px;
-        border: 1px solid #DDEDE4;
-        border-radius: 16px;
-        background: linear-gradient(115deg, #E8F5EF 0%, #F7FAF5 72%, #FFF1DE 100%);
-        margin: 2px 0 14px;
-    }
-
-    .aes-total-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-    }
-
-    .aes-total-label {
-        color: #52736A;
-        font-size: .78rem;
-        font-weight: 750;
-        letter-spacing: .06em;
-        text-transform: uppercase;
-    }
-
-    .aes-total-note {
-        color: #789088;
-        font-size: .76rem;
-        margin-top: 5px;
-    }
-
-    .aes-total-score {
-        color: #075B55;
-        font-size: 2.55rem;
-        line-height: 1;
-        font-weight: 800;
-        white-space: nowrap;
-        letter-spacing: -.04em;
-    }
-
-    .aes-total-score small {
-        color: #789088;
-        font-size: 1rem;
-        font-weight: 650;
-        letter-spacing: 0;
-    }
-
-    .aes-score-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 11px;
-        margin: 0 0 14px;
-    }
-
-    .aes-score-card {
-        min-width: 0;
-        padding: 14px 14px 12px;
-        border: 1px solid #E4EEE7;
-        border-radius: 14px;
-        background: #FFFFFF;
-    }
-
-    .aes-score-card-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 7px;
-    }
-
-    .aes-score-label {
-        color: #54736B;
-        font-size: .82rem;
-        font-weight: 650;
-        overflow-wrap: anywhere;
-    }
-
-    .aes-score-value {
-        color: #173B37;
-        font-size: 1.75rem;
-        line-height: 1.2;
-        font-weight: 750;
-        margin-top: 9px;
-        letter-spacing: -.03em;
-    }
-
-    .aes-score-value small {
-        color: #81938C;
-        font-size: .9rem;
-        font-weight: 600;
-        letter-spacing: 0;
-    }
-
-    .aes-score-track {
-        height: 6px;
-        overflow: hidden;
-        border-radius: 99px;
-        background: #EDF4EF;
-        margin-top: 12px;
-    }
-
-    .aes-score-track span {
-        display: block;
-        height: 100%;
-        border-radius: inherit;
-        background: linear-gradient(90deg, #087F73, #55BFA9);
-    }
-
-    .aes-score-foot {
-        display: flex;
-        justify-content: space-between;
-        gap: 5px;
-        margin-top: 8px;
-        color: #82938D;
-        font-size: .68rem;
-    }
-
-    .aes-detail-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: .78rem;
-        color: #36564F;
-        margin: 3px 0 7px;
-    }
-
-    .aes-detail-table th {
-        padding: 9px 8px;
-        text-align: left;
-        color: #607B73;
-        font-weight: 700;
-        background: #F3F8F4;
-        border-bottom: 1px solid #E3ECE5;
-    }
-
-    .aes-detail-table td {
-        padding: 9px 8px;
-        border-bottom: 1px solid #EDF1ED;
-    }
-
-    .aes-detail-table td:nth-child(n+2),
-    .aes-detail-table th:nth-child(n+2) {
-        text-align: right;
-    }
-
     .aes-batch-stats {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -659,6 +519,9 @@ st.markdown(
 # ---------------------------------------------------------------------
 # Configuration, model loading, and document extraction
 # ---------------------------------------------------------------------
+st.markdown("<style>" + Path(__file__).with_name("ui_theme.css").read_text() + "</style>", unsafe_allow_html=True)
+
+
 def get_setting(name, default=""):
     value = os.environ.get(name)
     if value:
@@ -934,105 +797,16 @@ def render_single_result(record):
         st.error(record.get("error", "Penilaian gagal."))
         return
 
-    total_score = prediction["total_category_score"]
-    maximum_total = prediction["maximum_total"]
-    st.markdown(
-        f"""
-        <div class="aes-total-card">
-            <div class="aes-total-top">
-                <div>
-                    <div class="aes-total-label">Jumlah skor</div>
-                    <div class="aes-total-note">Hasil prediksi model S3 Residual LMF</div>
-                </div>
-                <div class="aes-total-score">{total_score}<small> / {maximum_total}</small></div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    st.markdown(result_html(prediction), unsafe_allow_html=True)
+    st.caption(
+        "Jumlah skor adalah penjumlahan empat aspek, bukan keluaran model tambahan. "
+        "Diagram menunjukkan kategori; bagian abu-abu adalah sisa dari maksimum 10."
     )
 
-    icon_map = {
-        "isi": "✦",
-        "organisasi": "▤",
-        "kebahasaan": "Aa",
-        "mekanik": "✓",
-    }
-    cards = []
-    detail_rows = []
-
-    for trait in prediction["traits"]:
-        trait_key = trait["trait"].lower()
-        label = TRAIT_LABELS.get(trait_key, trait["trait"].capitalize())
-        category_score = float(trait["category_score"])
-        maximum = max(1.0, float(trait["maximum"]))
-        minimum = float(trait["minimum"])
-        continuous = float(trait["continuous_score"])
-        percentage = min(100.0, max(0.0, category_score / maximum * 100.0))
-        icon = icon_map.get(trait_key, "•")
-
-        cards.append(
-            f"""
-            <div class="aes-score-card">
-                <div class="aes-score-card-top">
-                    <span class="aes-score-label">{label}</span>
-                    <span class="aes-score-label">{icon}</span>
-                </div>
-                <div class="aes-score-value">
-                    {trait["category_score"]}<small> / {trait["maximum"]}</small>
-                </div>
-                <div class="aes-score-track">
-                    <span style="width: {percentage:.1f}%"></span>
-                </div>
-                <div class="aes-score-foot">
-                    <span>Prediksi kontinu</span>
-                    <span>{continuous:.4f}</span>
-                </div>
-            </div>
-            """
-        )
-        detail_rows.append(
-            f"""
-            <tr>
-                <td>{label}</td>
-                <td>{continuous:.4f}</td>
-                <td>{trait["minimum"]}–{trait["maximum"]}</td>
-            </tr>
-            """
-        )
-
-    st.markdown(
-        '<div class="aes-score-grid">' + "".join(cards) + "</div>",
-        unsafe_allow_html=True,
-    )
-
-    with st.expander("Lihat rincian prediksi model"):
-        st.markdown(
-            """
-            <table class="aes-detail-table">
-                <thead>
-                    <tr>
-                        <th>Aspek</th>
-                        <th>Prediksi kontinu</th>
-                        <th>Rentang</th>
-                    </tr>
-                </thead>
-                <tbody>
-            """
-            + "".join(detail_rows)
-            + """
-                </tbody>
-            </table>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.caption(
-            "Skor kategori dipilih dari kategori rubrik terdekat setelah "
-            "prediksi kontinu dibatasi pada rentang setiap aspek."
-        )
 
 
 def render_results_panel():
-    with st.container(border=True):
+    with st.container(border=True, key="result_panel"):
         st.markdown(
             """
             <div class="aes-result-heading">
@@ -1161,9 +935,9 @@ with st.sidebar:
     st.markdown(
         """
         <div class="aes-brand">
-            <div class="aes-brand-mark">AES</div>
+            <div class="aes-brand-mark"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 12 18 4 33 12 18 20Z" fill="#FFE8A0"/><path d="m4 19 14 8 14-8M4 26l14 8 14-8" fill="none" stroke="#FFD15C" stroke-width="3"/></svg></div>
             <div>
-                <div class="aes-brand-name">AES Workspace</div>
+                <div class="aes-brand-name">AES</div>
                 <div class="aes-brand-sub">Automated Essay Scoring</div>
             </div>
         </div>
@@ -1210,13 +984,9 @@ with st.sidebar:
 def render_page_header(title, subtitle):
     left, right = st.columns([4.2, 1.8], vertical_alignment="center")
     with left:
-        st.markdown(
-            '<div class="aes-eyebrow">AES WORKSPACE</div>',
-            unsafe_allow_html=True,
-        )
         st.title(title)
         st.markdown(
-            f'<div class="aes-subtitle">{subtitle}</div>',
+            f'<div class="aes-subtitle">{subtitle}</div><div class="aes-header-rule"></div>',
             unsafe_allow_html=True,
         )
     with right:
@@ -1305,16 +1075,16 @@ if page == "Dashboard":
 elif page == "Penilaian Esai":
     render_page_header(
         "Penilaian Esai",
-        "Pilih cara memasukkan jawaban. Gunakan input manual untuk satu esai atau upload file untuk menilai beberapa dokumen sekaligus.",
+        "Lakukan penilaian esai secara otomatis menggunakan model S3 Residual LMF.",
     )
 
-    input_col, result_col = st.columns([1.08, 0.92], gap="large")
+    input_col, result_col = st.columns([1.08, 1], gap="medium")
 
     with input_col:
-        with st.container(border=True):
+        with st.container(border=True, key="input_panel"):
             st.markdown(
-                '<div class="aes-section-title">Input Penilaian</div>'
-                '<div class="aes-section-caption">Pilih metode input dan masukkan data penilaian.</div>',
+                '<div class="aes-section-heading"><div class="aes-input-icon">✎</div><div><div class="aes-section-title">Input Penilaian</div>'
+                '<div class="aes-section-caption">Pilih metode input dan masukkan data penilaian.</div></div></div>',
                 unsafe_allow_html=True,
             )
             st.write("")
@@ -1338,7 +1108,7 @@ elif page == "Penilaian Esai":
                 )
                 answer = st.text_area(
                     "Jawaban siswa",
-                    height=165,
+                    height=125,
                     placeholder="Masukkan jawaban siswa yang akan dinilai…",
                     key="manual_answer",
                 )
@@ -1346,7 +1116,7 @@ elif page == "Penilaian Esai":
                 clear_col, submit_col = st.columns([1, 1.5])
                 with clear_col:
                     st.button(
-                        "Bersihkan",
+                        "↻  Bersihkan",
                         type="secondary",
                         use_container_width=True,
                         on_click=clear_manual_fields,
@@ -1354,7 +1124,7 @@ elif page == "Penilaian Esai":
                     )
                 with submit_col:
                     manual_submit = st.button(
-                        "Nilai jawaban",
+                        "▷  Nilai Jawaban",
                         type="primary",
                         use_container_width=True,
                         key="score_manual",

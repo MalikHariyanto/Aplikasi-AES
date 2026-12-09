@@ -8,6 +8,19 @@
 
 Dokumen ini menjadi catatan operasional untuk aplikasi. Repository Automated_Essay_Scoring tetap menjadi sumber utama riwayat penelitian, eksperimen, audit data, hasil evaluasi, dan keputusan model.
 
+## Pembaruan tampilan sesuai referensi pengguna · 9 Desember 2026
+
+Pengguna mengunggah HTML AES Workspace (Demo) dan tiga gambar. Layout mengikuti gambar terang: sidebar mint, menu aktif emerald, header bergaris kuning, dua panel putih membulat, tab manual/upload dan tombol penilaian oranye. Hasil mengikuti susunan contoh HTML/gambar: diagram donat, legenda empat warna, empat kartu aspek dan tabel rincian (aspek/rentang/kontinu/kategori), disesuaikan dengan Emerald Sunset.
+
+- `ui_theme.css`: penyesuaian tampilan dan ukuran layar; sidebar otomatis mengikuti ukuran perangkat.
+- `ui_results.py`: markup SVG/HTML murni; donat memakai jumlah kategori dari maksimum 10. Segmen berwarna adalah kontribusi kategori tiap aspek, abu-abu adalah sisa; semua nol tetap cincin kosong. Jumlah kontinu ditampilkan terpisah. Tidak menambahkan head total atau evaluasi baru.
+- `app.py`: memakai renderer baru untuk hasil manual maupun setiap dokumen batch. Tombol download Excel dan riwayat sesi dipertahankan.
+- `inference.py`, `model.py`, konfigurasi/checkpoint/tokenizer tidak diubah. Tidak menyalin heuristik skor atau kolom evidence demo dari HTML pengguna. Deskripsi aspek dalam tabel bukan penjelasan kausal hasil model.
+- Verifikasi: **7 tes teknis pytest lulus** (proporsi/zero/full ring, nilai kontinu tidak diubah, kategori/nonfinite ditolak, validasi formulir/navigasi/render hasil). Browser headless Chromium pada 1536×1024 dan 390×844: empty state dan fixture hasil empat segmen/kartu/baris, tanpa overflow halaman atau error JavaScript. Screenshot diperiksa lokal. Angka fixture hanya untuk QA, bukan hasil model penelitian; tidak ada mode demo dalam aplikasi produksi.
+- **Batas tetap:** akses bobot privat, parity notebook, inferensi end-to-end dan deployment belum diuji oleh perubahan tampilan ini. Review akhir desain oleh pengguna masih diperlukan.
+
+---
+
 ## 1. Ringkasan status
 
 Aplikasi Streamlit sudah memiliki source code untuk input manual, unggah dokumen, inferensi S3 Residual LMF, tampilan hasil, riwayat sesi, dan ekspor Excel. Pembaruan antarmuka terbaru juga sudah masuk branch \`main\`.

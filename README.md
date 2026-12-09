@@ -85,3 +85,15 @@ Untuk lokal, buat \`.streamlit/secrets.toml\` dan jangan commit file tersebut.
 ## Validasi
 
 Pembaruan ini menambahkan UI, ekstraksi dokumen, dan alur batch. Logika model pada \`inference.py\` dan \`model.py\` tidak diubah. Sebelum digunakan untuk penilaian nyata, bandingkan hasil aplikasi dengan notebook penelitian menggunakan input yang sama. Hasil model merupakan estimasi dan perlu ditinjau pendidik.
+
+## Tampilan hasil
+
+Panel hasil menggunakan diagram donat, empat kartu aspek dan tabel rincian.
+Warna yang sama menghubungkan aspek pada diagram, kartu, dan tabel. Diagram
+menggunakan kategori: Isi maksimal 4, tiga aspek lain maksimal 2; abu-abu
+menandai sisa dari maksimum 10. Jumlah kontinu ditampilkan terpisah. Skor total
+adalah penjumlahan empat aspek, bukan keluaran head tambahan.
+
+Tema berada di `ui_theme.css`, markup hasil di `ui_results.py`. Pengujian UI:
+`python -m pip install pytest` lalu `python -m pytest -q tests`.
+Tes memakai fixture teknis, tidak memvalidasi model privat atau parity Colab.
