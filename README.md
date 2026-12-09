@@ -4,7 +4,7 @@
 
 Baca [SERAH_TERIMA_AI.md](SERAH_TERIMA_AI.md) untuk status implementasi, integrasi model privat, UI terbaru, konfigurasi, batasan, pengujian yang belum terverifikasi, dan langkah berikutnya.
 
-Repository penelitian dan riwayat eksperimen: [Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring). Catatan penelitian lengkap: [SERAH_TERIMA_AI.md](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/main/SERAH_TERIMA_AI.md).
+Repository penelitian dan riwayat eksperimen: [Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring). Catatan penelitian lengkap: [SERAH_TERIMA_AI.md](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md).
 
 Aplikasi Streamlit untuk penilaian esai otomatis menggunakan model S3 Residual LMF.
 
