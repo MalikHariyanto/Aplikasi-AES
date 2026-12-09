@@ -88,10 +88,12 @@ Pembaruan ini menambahkan UI, ekstraksi dokumen, dan alur batch. Logika model pa
 
 ## Tampilan hasil
 
-Panel hasil menggunakan diagram donat, empat kartu aspek dan tabel rincian.
+Panel hasil menggunakan donat kecil dan empat baris skor aspek. Angka kontinu
+dan tabel tersedia di **Lihat rincian penilaian**, tertutup secara default.
+Tombol Excel langsung terlihat di bawah ringkasan.
 Warna yang sama menghubungkan aspek pada diagram, kartu, dan tabel. Diagram
 menggunakan kategori: Isi maksimal 4, tiga aspek lain maksimal 2; abu-abu
-menandai sisa dari maksimum 10. Jumlah kontinu ditampilkan terpisah. Skor total
+menandai sisa dari maksimum 10. Angka kontinu hanya ditampilkan saat rincian dibuka. Skor total
 adalah penjumlahan empat aspek, bukan keluaran head tambahan.
 
 Tema berada di `ui_theme.css`, markup hasil di `ui_results.py`. Pengujian UI:

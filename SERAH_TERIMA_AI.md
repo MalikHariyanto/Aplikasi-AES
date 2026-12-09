@@ -8,6 +8,14 @@
 
 Dokumen ini menjadi catatan operasional untuk aplikasi. Repository Automated_Essay_Scoring tetap menjadi sumber utama riwayat penelitian, eksperimen, audit data, hasil evaluasi, dan keputusan model.
 
+## Panel hasil dipadatkan; label kontinu disembunyikan · 9 Desember 2026
+
+Pengguna melaporkan hasil terlalu panjang dan meminta tampilan bersih tanpa scroll, lalu meminta tulisan prediksi kontinu dihilangkan. Panel hasil sekarang satu ringkasan horizontal: donat kecil di kiri, empat baris skor kategori di kanan. Tidak ada angka/label kontinu di ringkasan. Tabel dan angka kontinu tetap tersedia di elemen native `details` berlabel Lihat rincian penilaian, tertutup secara default dan dapat dibuka dengan keyboard. Tombol Excel langsung di bawah. Min-height 790px panel dihapus; tidak memakai scrollbar internal atau menyembunyikan overflow. Mobile tetap mengikuti alur vertikal halaman.
+
+Verifikasi: 9 tes teknis UI lulus. Browser headless pada desktop1366×768,1536×864,1100×700 membuktikan hasil utama dan tombol Excel berada dalam viewport awal. HP390×844 juga diperiksa untuk overflow/toggle rincian. Screenshot desktop diperiksa. Ini fixture teknis, bukan uji bobot privat. Inferensi/model/label/checkpoint tidak berubah. Tampilan pada zoom atau ukuran lain dapat berbeda; halaman input panjang dan rincian yang dibuka tetap dapat memerlukan scroll.
+
+---
+
 ## Pembaruan tampilan sesuai referensi pengguna · 9 Desember 2026
 
 Pengguna mengunggah HTML AES Workspace (Demo) dan tiga gambar. Layout mengikuti gambar terang: sidebar mint, menu aktif emerald, header bergaris kuning, dua panel putih membulat, tab manual/upload dan tombol penilaian oranye. Hasil mengikuti susunan contoh HTML/gambar: diagram donat, legenda empat warna, empat kartu aspek dan tabel rincian (aspek/rentang/kontinu/kategori), disesuaikan dengan Emerald Sunset.

@@ -64,6 +64,17 @@ def test_streamlit_empty_validation_navigation_and_result():
             'status':'Berhasil','characters':42,'mode':'Input manual','error':'','created_at':'2026-12-09 12:00:00'}]}
         app.run()
         assert not app.exception
-        assert any('aes-donut-summary' in m.value for m in app.markdown)
+        assert any('aes-compact-result' in m.value for m in app.markdown)
         app.button(key='nav_dashboard').click().run()
         assert not app.exception
+
+def test_details_are_closed_by_default():
+    html = result_html(prediction())
+    assert '<details class="aes-result-details">' in html
+    assert '<details open' not in html
+    assert 'Lihat rincian penilaian' in html
+
+def test_summary_has_no_continuous_prediction_labels():
+    summary = result_html(prediction()).split('<details')[0]
+    assert 'kontinu' not in summary.lower()
+    assert 'Prediksi' not in summary

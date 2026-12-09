@@ -76,3 +76,36 @@ div.stButton > button[kind="primary"]:hover {background:linear-gradient(110deg,#
 section[data-testid="stSidebar"] div[class*="st-key-nav_"] button[kind="primary"] {background:linear-gradient(110deg,#00A897,#008479);border:0;}
 section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.7rem;}
 .stTabs button[data-baseweb="tab"] p {font-size:.95rem;font-weight:650;}
+
+/* Compact results: one summary, four rows, optional details. No internal scroll. */
+.st-key-result_panel {min-height:0!important;padding:22px!important;}
+.st-key-result_panel .aes-result-heading {min-height:48px;margin-bottom:10px;padding-bottom:12px;}
+.aes-compact-result {display:grid;grid-template-columns:125px minmax(0,1fr);gap:18px;align-items:center;margin:12px 0 16px;}
+.aes-compact-total {text-align:center;}
+.aes-compact-total .aes-donut {width:125px;margin:auto;}
+.aes-compact-total .aes-donut-center strong {font-size:2rem;}
+.aes-compact-total .aes-kicker {color:#064851;font-weight:650;margin:4px 0 6px;}
+.aes-compact-cont {font-size:.7rem;color:#71817B;line-height:1.7;}
+.aes-compact-cont b {display:block;color:#36564F;font-weight:600;font-variant-numeric:tabular-nums;}
+.aes-compact-result .aes-trait-grid {display:flex;flex-direction:column;gap:0;margin:0;}
+.aes-compact-result .aes-trait-card {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px;border:0;border-radius:0;border-bottom:1px solid #E8EFEB;padding:10px 0;}
+.aes-compact-result .aes-trait-card:last-child {border-bottom:0;}
+.aes-compact-result .aes-trait-name {font-size:.85rem;color:#36564F;display:flex;align-items:center;gap:7px;}
+.aes-compact-result .aes-trait-name::before {content:"";width:8px;height:8px;border-radius:50%;background:var(--trait);flex-shrink:0;}
+.aes-compact-result .aes-trait-number {font-size:1.15rem;line-height:1.2;margin:0;}
+.aes-compact-result .aes-trait-number small {font-size:.75rem;}
+.aes-compact-result .aes-trait-track {display:none;}
+.aes-compact-result .aes-trait-continuous {grid-column:1/-1;justify-content:flex-start;gap:6px;font-size:.68rem;padding-left:15px;}
+.aes-result-details {border-top:1px solid #E5EEEA;padding:12px 0 4px;margin-bottom:12px;}
+.aes-result-details summary {cursor:pointer;color:#087F73;font-size:.82rem;font-weight:600;padding:3px 0;}
+.aes-result-details summary:focus-visible {outline:2px solid #087F73;outline-offset:4px;border-radius:3px;}
+.aes-result-details[open] summary {margin-bottom:10px;}
+.aes-result-note {font-size:.72rem!important;color:#71817B;line-height:1.6;margin-top:12px;}
+.aes-result-details .aes-result-table td {padding:9px 6px;}
+.aes-result-details .aes-result-table td small {display:none;}
+/* Streamlit versions can change tab implementation; select semantic role too. */
+[data-testid="stTabs"] [role="tablist"] {display:flex;background:#E5F5F1;border-radius:16px;gap:0;padding:0;}
+[data-testid="stTabs"] [role="tab"] {flex:1;justify-content:center;min-height:48px;border-radius:16px;padding:8px 12px;}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {color:white;background:linear-gradient(115deg,#007E79,#004C51);}
+@media(max-width:1100px){.aes-compact-result{grid-template-columns:100px minmax(0,1fr);gap:12px;}.aes-compact-total .aes-donut{width:100px;}.aes-compact-total .aes-donut-center strong{font-size:1.65rem;}}
+@media(max-width:380px){.aes-compact-result{grid-template-columns:85px minmax(0,1fr);gap:10px;}.aes-compact-total .aes-donut{width:85px;}.aes-compact-result .aes-trait-name{font-size:.75rem;}}

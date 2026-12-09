@@ -798,10 +798,6 @@ def render_single_result(record):
         return
 
     st.markdown(result_html(prediction), unsafe_allow_html=True)
-    st.caption(
-        "Jumlah skor adalah penjumlahan empat aspek, bukan keluaran model tambahan. "
-        "Diagram menunjukkan kategori; bagian abu-abu adalah sisa dari maksimum 10."
-    )
 
 
 
