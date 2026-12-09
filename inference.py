@@ -25,9 +25,9 @@ def digest(path):
 
 
 def clean(text):
-    text = unicodedata.normalize("NFC", text).replace("\\r\\n", "\\n").replace("\\r", "\\n")
+    text = unicodedata.normalize("NFC", text).replace("\r\n", "\n").replace("\r", "\n")
     return "".join(
-        c for c in text if c in "\\n\\t" or unicodedata.category(c) != "Cc"
+        c for c in text if c in "\n\t" or unicodedata.category(c) != "Cc"
     )
 
 
@@ -38,9 +38,9 @@ def pair_content_windows(text, context, tokenizer, maximum=512, overlap=128, cfg
         raise ValueError("Context must contain the question and reference answer.")
 
     sections = [
-        ("question", "Soal:\\n", context[0]),
-        ("reference", "\\nKunci jawaban:\\n", context[1]),
-        ("answer", "\\nJawaban siswa:\\n", text),
+        ("question", "Soal:\n", context[0]),
+        ("reference", "\nKunci jawaban:\n", context[1]),
+        ("answer", "\nJawaban siswa:\n", text),
     ]
     tags = {"question": -11, "reference": -12, "rubric": -13, "answer": -14}
     for name, _, content in sections:
