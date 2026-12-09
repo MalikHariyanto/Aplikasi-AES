@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pandas as pd
 
@@ -41,22 +42,31 @@ def get_scorer(repo_id, token):
     return load_aes_inference(repo_id, token)
 
 
-if "HF_REPO_ID" not in st.secrets or "HF_TOKEN" not in st.secrets:
+def get_setting(name, default=""):
+    # Docker Spaces expose configured secrets as environment variables.
+    # Streamlit's own secrets.toml remains supported for local development.
+    value = os.environ.get(name)
+    if value:
+        return value
+    try:
+        return st.secrets.get(name, default)
+    except Exception:
+        return default
+
+
+hf_repo_id = get_setting("HF_REPO_ID", "Mahasena/AES-LMF")
+hf_token = get_setting("HF_TOKEN")
+
+if not hf_token:
     st.error(
-        "Konfigurasi Hugging Face belum tersedia. Tambahkan HF_REPO_ID dan "
-        "HF_TOKEN pada Streamlit App Settings → Secrets."
+        "Token baca model belum dikonfigurasi. Tambahkan HF_TOKEN pada "
+        "Settings → Secrets di Hugging Face Space."
     )
-    st.code(
-        'HF_REPO_ID = "Mahasena/AES-LMF"\n'
-        'HF_TOKEN = "hf_xxxxxxxxxxxxxxxxx"'
-    )
+    st.code('HF_REPO_ID = "Mahasena/AES-LMF"\nHF_TOKEN = "hf_xxxxxxxxxxxxxxxxx"')
     st.stop()
 
 try:
-    scorer = get_scorer(
-        st.secrets["HF_REPO_ID"],
-        st.secrets["HF_TOKEN"],
-    )
+    scorer = get_scorer(hf_repo_id, hf_token)
 except Exception as exc:
     st.error("Model belum berhasil dimuat.")
     st.exception(exc)
