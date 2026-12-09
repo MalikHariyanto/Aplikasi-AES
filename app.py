@@ -240,16 +240,16 @@ st.markdown(
     }
 
     div.stButton > button[kind="primary"] {
-        color: white;
-        background: #087F73;
-        border: 1px solid #087F73;
+        color: #FFFFFF;
+        background: #F28C28;
+        border: 1px solid #F28C28;
     }
 
     div.stButton > button[kind="primary"]:hover {
-        color: white;
-        background: #075B55;
-        border-color: #075B55;
-        box-shadow: 0 5px 14px rgba(8, 127, 115, .16);
+        color: #FFFFFF;
+        background: #D97718;
+        border-color: #D97718;
+        box-shadow: 0 5px 14px rgba(217, 119, 24, .18);
     }
 
     div.stButton > button[kind="secondary"],
