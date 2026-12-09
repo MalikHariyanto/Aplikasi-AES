@@ -3,7 +3,7 @@
 **Pembaruan terakhir:** 9 Desember 2026  
 **Repository aplikasi:** [MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES)  
 **Repository penelitian:** [MalikHariyanto/Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring)  
-**Serah terima penelitian:** [SERAH_TERIMA_AI.md](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/main/SERAH_TERIMA_AI.md)  
+**Serah terima penelitian:** [SERAH_TERIMA_AI.md](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md)  
 **Model Hub:** \`Mahasena/AES-LMF\` (repository privat Hugging Face)
 
 Dokumen ini menjadi catatan operasional untuk aplikasi. Repository Automated_Essay_Scoring tetap menjadi sumber utama riwayat penelitian, eksperimen, audit data, hasil evaluasi, dan keputusan model.
