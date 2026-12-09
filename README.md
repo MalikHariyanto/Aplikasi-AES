@@ -99,3 +99,16 @@ adalah penjumlahan empat aspek, bukan keluaran head tambahan.
 Tema berada di `ui_theme.css`, markup hasil di `ui_results.py`. Pengujian UI:
 `python -m pip install pytest` lalu `python -m pytest -q tests`.
 Tes memakai fixture teknis, tidak memvalidasi model privat atau parity Colab.
+
+## Dashboard
+
+Isi Dashboard mengikuti desain yang disetujui: dua pintasan input, hasil terakhir,
+statistik dengan aksen garis, dan aktivitas sesi. Bar kiri serta halaman lain tetap.
+Angka diambil dari state sesi; tidak ada data contoh di aplikasi. Statistik memakai
+riwayat maksimal 100 penilaian terakhir. Kegagalan tidak masuk rata-rata, sedangkan
+skor nol tetap dihitung. Dialog hasil membuka empat skor dan ekspor Excel.
+
+`dashboard.css` hanya dimuat saat Dashboard tampil. `dashboard_view.py` merender
+data sesi dan `assets/dashboard-paper.svg` menyediakan ilustrasi lokal. Streamlit
+minimal 1.51 diperlukan untuk pemilihan tab dari pintasan Dashboard. Jalankan
+`python -m pytest -q tests` setelah memasang pytest dan dependensi aplikasi.

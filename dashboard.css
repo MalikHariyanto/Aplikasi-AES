@@ -1,0 +1,66 @@
+/* Dashboard content only. Shared sidebar and other pages keep their existing theme. */
+[data-testid="stAppViewContainer"]:has(.st-key-dashboard_shell){background:#f7f5ee}
+[data-testid="stHeader"]:has(~ [data-testid="stMain"] .st-key-dashboard_shell){background:#f7f5ee}
+.block-container:has(.st-key-dashboard_shell){max-width:1320px;padding-top:1.8rem;padding-bottom:2rem}
+.st-key-dashboard_shell{color:#244b3a}
+.st-key-dashboard_shell .dash-heading{font-family:Georgia,"Times New Roman",serif!important;color:#173e35!important;font-weight:400!important;font-size:2.2rem!important;letter-spacing:-1px;padding:0!important;margin:0 0 18px;line-height:1.2}
+.dash-heading span{color:#c18651}
+.st-key-dashboard_start,.st-key-dashboard_last{border-radius:16px;padding:25px!important;box-shadow:none!important;min-height:295px}
+.st-key-dashboard_start{background:#f0eadb;border:1px solid #e7decb}
+.st-key-dashboard_last{position:relative;background:#fffef9;border:1px solid #e6e6d9}
+.st-key-dashboard_last:after{content:"";height:4px;background:linear-gradient(90deg,#2a795d 0 40%,#77a88b 40% 60%,#cda65e 60% 80%,#ab95b3 80% 100%);position:absolute;bottom:0;left:0;right:0;border-radius:0 0 14px 14px;opacity:.8}
+.dash-start-head{position:relative;min-height:103px;padding-top:5px}
+.st-key-dashboard_start h2{font-family:Georgia,"Times New Roman",serif;font-size:1.8rem;font-weight:400;color:#173e35;padding:0!important;margin:0 0 8px;max-width:calc(100% - 120px);line-height:1.2;letter-spacing:-.5px}
+.st-key-dashboard_start .dash-start-head p{font-size:.75rem;color:#7a806d;margin:0;max-width:calc(100% - 110px);line-height:1.7}
+.dash-paper{width:108px;position:absolute;right:0;top:-7px}
+.dash-paper svg{width:100%;height:auto}
+.st-key-dashboard_manual button,.st-key-dashboard_upload button{justify-content:flex-start;gap:12px;text-align:left;min-height:61px;border:1px solid #d8d7c6;background:#fffdf5!important;color:#345943!important;border-radius:10px;padding:10px 14px;box-shadow:none}
+.st-key-dashboard_manual button{border-color:#74947a;background:#fcfff6!important}
+.st-key-dashboard_manual button:hover,.st-key-dashboard_upload button:hover{border-color:#477357!important;background:#f5f9ee!important}
+.st-key-dashboard_manual button p,.st-key-dashboard_upload button p{text-align:left;font-size:.65rem;line-height:1.55;color:#8c927e;font-weight:400}
+.st-key-dashboard_manual button strong,.st-key-dashboard_upload button strong{font-size:.82rem;font-weight:650;color:#345943}
+.st-key-dashboard_manual button:after,.st-key-dashboard_upload button:after{content:"→";margin-left:auto;color:#789071;font-size:1rem}
+.st-key-dashboard_manual button [data-testid="stIconMaterial"],.st-key-dashboard_upload button [data-testid="stIconMaterial"]{background:#eef1e2;border-radius:9px;padding:7px;font-size:19px;color:#4f7b5f;box-sizing:content-box}
+.st-key-dashboard_upload button [data-testid="stIconMaterial"]{background:#f6e9d9;color:#a37243}
+.dash-last-heading{font-size:.6rem;letter-spacing:.13em;color:#91a089;padding:3px 0 18px;font-weight:600}
+.dash-last-layout{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;align-items:center;margin:0 0 20px}
+.dash-ring{width:110px;height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:conic-gradient(#bb985e 0deg var(--angle),#ecece0 var(--angle) 360deg);border-radius:50%;position:relative;isolation:isolate}
+.dash-ring:before{content:"";position:absolute;inset:5px;background:#fffef9;border-radius:50%;z-index:-1}
+.dash-ring strong{font-family:Georgia,"Times New Roman",serif;font-size:2.8rem;color:#244b3a;font-weight:400;line-height:1}
+.dash-ring small{font-size:.58rem;color:#9ba38e;margin-top:6px}
+.dash-traits{display:flex;flex-direction:column;gap:14px}
+.dash-trait{display:grid;grid-template-columns:77px minmax(18px,1fr) 28px;gap:9px;align-items:center;font-size:.66rem;color:#718078}
+.dash-trait>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.dash-track{height:5px;border-radius:5px;background:#edf0e5;overflow:hidden}
+.dash-track i{height:100%;display:block;border-radius:5px}
+.st-key-dashboard_last [data-testid="stCaptionContainer"] p{font-size:.65rem;color:#99a38c;margin-top:10px}
+.st-key-dashboard_review button,.st-key-dashboard_history button{border:0;background:transparent!important;box-shadow:none;min-height:32px;font-size:.7rem;color:#658271!important;padding:0;justify-content:flex-end}
+.st-key-dashboard_review button p,.st-key-dashboard_history button p{font-size:.69rem;font-weight:550}
+.dash-last-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:205px;color:#a2aa95;font-size:.76rem;gap:9px}
+.dash-last-empty b{color:#71866b;font-size:.88rem;font-weight:550}
+.dash-empty-mark{font-size:2rem;line-height:1;color:#bdc7ae}
+.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px;padding:18px 25px;background:#fffef8;border-radius:12px;margin:7px 0 3px}
+.dash-stat{position:relative;display:flex;flex-direction:column;gap:6px;padding-left:18px;min-width:0}
+.dash-stat:before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:3px;border-radius:4px;background:#81a78a}
+.dash-stat:nth-child(2):before{background:#d4a16c}.dash-stat:nth-child(3):before{background:#b39bc3}
+.dash-stat b{font-size:1.85rem;font-weight:500;line-height:1;letter-spacing:-1px;color:#244b3a;font-variant-numeric:tabular-nums}
+.dash-stat small{font-size:.75rem;letter-spacing:0;margin-left:4px;color:#a1a78e}
+.dash-stat span{font-size:.65rem;color:#84907b;line-height:1.2}
+.st-key-dashboard_shell .dash-activity-heading{font-size:.95rem!important;letter-spacing:0;padding:5px 0 0!important;margin:0;font-weight:600;color:#173e35}
+.dash-table-scroll{overflow-x:auto;background:#fffef9;border:1px solid #e3e5d8;border-radius:11px}
+.dash-table{width:100%;border-collapse:collapse;text-align:left;font-size:.69rem;color:#738078}
+.dash-table th{background:#f0f1e7;border:0;border-bottom:1px solid #e3e5d8;color:#8e9c82;font-size:.61rem;font-weight:500;padding:11px 16px}
+.dash-table td{border:0;border-bottom:1px solid #edf0e7;padding:15px 16px;max-width:230px;overflow-wrap:anywhere}
+.dash-table tr:last-child td{border-bottom:0}
+.dash-table .dash-doc{color:#38554b;font-size:.74rem;font-weight:550}
+.dash-status{background:#edf2df;color:#738a5d;border-radius:5px;padding:4px 8px;font-size:.61rem;white-space:nowrap}
+.dash-failed{background:#f5e9df;color:#a26d42}
+.dash-activity-score{font-family:Georgia,serif;color:#32564b;font-size:1rem;white-space:nowrap}
+.dash-activity-score small{font-family:Arial,sans-serif;font-size:.63rem;color:#acb5af}
+.dash-activity-empty{background:#fffef9;border:1px solid #e3e5d8;border-radius:11px;padding:27px;text-align:center;color:#9ba58e;font-size:.76rem}
+.st-key-dashboard_shell>[data-testid="stCaptionContainer"]{color:#a2a58e}
+@media(max-width:1100px){.st-key-dashboard_start,.st-key-dashboard_last{padding:20px!important}.dash-last-layout{grid-template-columns:90px minmax(0,1fr);gap:16px}.dash-ring{width:90px;height:90px}.dash-ring strong{font-size:2.3rem}.dash-trait{grid-template-columns:70px minmax(12px,1fr) 24px;gap:6px;font-size:.63rem}.dash-paper{width:96px}.st-key-dashboard_start h2{font-size:1.65rem}}
+@media(max-width:640px){.st-key-dashboard_shell .dash-heading{font-size:1.9rem!important;margin-bottom:8px}.st-key-dashboard_start,.st-key-dashboard_last{padding:22px!important;min-height:0}.dash-start-head{min-height:108px}.dash-last-empty{min-height:190px}.dash-last-layout{grid-template-columns:104px minmax(0,1fr);gap:20px}.dash-ring{width:104px;height:104px}.dash-stats{padding:16px 13px;gap:12px}.dash-stat{padding-left:12px;gap:6px}.dash-stat b{font-size:1.6rem}.dash-stat span{font-size:.58rem}.dash-stat small{font-size:.6rem}.dash-table th:nth-child(2),.dash-table td:nth-child(2){display:none}.dash-table th,.dash-table td{padding:12px 10px}.dash-paper{width:100px}.st-key-dashboard_start h2{max-width:calc(100% - 105px)}}
+/* Text actions stay compact despite the shared button theme. */
+.st-key-dashboard_shell .st-key-dashboard_review div.stButton > button[kind="secondary"],
+.st-key-dashboard_shell .st-key-dashboard_history div.stButton > button[kind="secondary"]{border:0!important;background:transparent!important;min-height:30px!important;border-radius:0!important;box-shadow:none!important;padding:0!important;justify-content:flex-end}

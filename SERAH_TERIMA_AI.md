@@ -8,6 +8,18 @@
 
 Dokumen ini menjadi catatan operasional untuk aplikasi. Repository Automated_Essay_Scoring tetap menjadi sumber utama riwayat penelitian, eksperimen, audit data, hasil evaluasi, dan keputusan model.
 
+## Isi Dashboard mengikuti preview 06; bar kiri lama tetap · 9 Desember 2026
+
+Pengguna menyetujui preview Dashboard06 lalu menegaskan **hanya isi Dashboard**, bar kiri dan menu lain sudah cocok. Implementasi baru dibatasi ke konten kanan Dashboard. Blok sidebar di app.py byte-identik dengan commit3819877; ui_theme.css, ui_results.py, .streamlit/config.toml, inference.py dan model.py tidak diubah. Dashboard.css hanya dimuat pada cabang Dashboard dan seluruh gaya terikat komponen dashboard atau keberadaan dashboard_shell. Tidak mengganti menu Penilaian/Riwayat/Informasi Model atau tema global.
+
+Isi baru: pilihan Ketik jawaban/Unggah dokumen, ilustrasi SVG lokal, ringkasan hasil sukses terakhir (jumlah kategori/donat/empat bar trait), dialog hasil/Excel, statistik sesi dengan garis warna vertikal, dan tabel lima aktivitas terbaru. Tidak ada angka preview/fallback skor di produksi. Sesi kosong menunjukkan nol dan rata-rata tanda pisah; hasil baru ditampilkan ketika ada prediksi yang tersimpan. Kegagalan terbaru tidak menghapus hasil sukses sebelumnya. Statistik mengikuti riwayat maksimal100 penilaian terakhir (batas yang sudah ada); kegagalan tidak masuk rata-rata, nilai nol tetap sah. Nama berkas/metadata di tabel di-escape.
+
+Callback Dashboard memilih tab manual/upload yang sesuai. Satu tambahan default pada st.tabs mendukung pintasan ini tanpa perubahan tampilan halaman penilaian; minimum Streamlit dinaikkan ke1.51 untuk API default tab. Bobot, tokenisasi, arsitektur, metrik penelitian dan hiperparameter tidak disentuh.
+
+Verifikasi:15tes pytest lulus,1peringatan reloadNumPy dari isolasi modul harness AppTest (bukan error aplikasi). Browser Chromium headless1440×900,1366×768,390×844: empty/fixture,4trait,dialoghasil,tabupload/manual tepat,tidakadaoverflowhorizontal/errorJS; dashboard CSS dilepas setelah meninggalkan halaman. Screenshotlokal diperiksa. Pemeriksaan source membuktikan sidebar dan modul bersama tetap. QA memakai fixture teknis di harness /tmp terpisah, tidak dikirim bersama aplikasi. Ini pengujian antarmuka, bukan uji pemuatan model privat/parity/deployment.
+
+---
+
 ## Panel hasil dipadatkan; label kontinu disembunyikan · 9 Desember 2026
 
 Pengguna melaporkan hasil terlalu panjang dan meminta tampilan bersih tanpa scroll, lalu meminta tulisan prediksi kontinu dihilangkan. Panel hasil sekarang satu ringkasan horizontal: donat kecil di kiri, empat baris skor kategori di kanan. Tidak ada angka/label kontinu di ringkasan. Tabel dan angka kontinu tetap tersedia di elemen native `details` berlabel Lihat rincian penilaian, tertutup secara default dan dapat dibuka dengan keyboard. Tombol Excel langsung di bawah. Min-height 790px panel dihapus; tidak memakai scrollbar internal atau menyembunyikan overflow. Mobile tetap mengikuti alur vertikal halaman.

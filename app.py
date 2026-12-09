@@ -11,6 +11,7 @@ from pypdf import PdfReader
 
 from inference import load_aes_inference
 from ui_results import result_html
+from dashboard_view import statistics_html, last_result_html, activity_html, latest_success
 
 
 # ---------------------------------------------------------------------
@@ -619,6 +620,8 @@ def extract_document(uploaded_file):
 def init_session():
     st.session_state.setdefault("aes_history", [])
     st.session_state.setdefault("aes_latest", None)
+    st.session_state.setdefault("aes_last_success", None)
+    st.session_state.setdefault("aes_input_method", "manual")
     st.session_state.setdefault("manual_question", "")
     st.session_state.setdefault("manual_reference", "")
     st.session_state.setdefault("manual_answer", "")
@@ -645,6 +648,8 @@ def add_history(records):
     timestamp = datetime.now().strftime("%d-%m-%Y %H:%M")
     for record in records:
         prediction = record.get("prediction")
+        if prediction is not None:
+            st.session_state["aes_last_success"] = record
         st.session_state["aes_history"].insert(
             0,
             {
@@ -917,7 +922,8 @@ def render_results_panel():
 init_session()
 
 
-def go_to_assessment():
+def go_to_assessment(method="manual"):
+    st.session_state["aes_input_method"] = method
     st.session_state["aes_page"] = "Penilaian Esai"
 
 
@@ -1003,66 +1009,63 @@ def render_page_header(title, subtitle):
 # ---------------------------------------------------------------------
 # Dashboard
 # ---------------------------------------------------------------------
+@st.dialog("Hasil terakhir")
+def show_dashboard_result(record):
+    st.caption(record.get("file_name", "Jawaban"))
+    render_single_result(record)
+    st.download_button(
+        "Unduh hasil (Excel)", data=build_excel_report([record]),
+        file_name="hasil_terakhir_AES.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        key="dashboard_result_download", use_container_width=True,
+    )
+
+
 if page == "Dashboard":
-    render_page_header(
-        "Dashboard",
-        "Ruang kerja penilaian esai otomatis untuk membantu proses evaluasi secara konsisten.",
-    )
-
-    history = st.session_state["aes_history"]
-    successful_scores = [
-        item["Skor"]
-        for item in history
-        if item["Status"] == "Berhasil" and item["Skor"] is not None
-    ]
-
-    metric_cols = st.columns(3)
-    metric_cols[0].metric("Penilaian dalam sesi ini", len(history))
-    metric_cols[1].metric("Berhasil dinilai", len(successful_scores))
-    metric_cols[2].metric(
-        "Rata-rata skor",
-        f"{sum(successful_scores) / len(successful_scores):.2f} / 10"
-        if successful_scores
-        else "—",
-    )
-
-    st.write("")
-    st.markdown("### Mulai penilaian")
-    card_cols = st.columns(2)
-    with card_cols[0]:
-        with st.container(border=True):
-            st.markdown("#### ✍️ Input manual")
-            st.caption(
-                "Masukkan soal, jawaban acuan, dan jawaban siswa secara langsung."
-            )
-            st.button(
-                "Buka input manual",
-                type="primary",
-                use_container_width=True,
-                key="dashboard_manual",
-                on_click=go_to_assessment,
-            )
-    with card_cols[1]:
-        with st.container(border=True):
-            st.markdown("#### 📄 Upload file")
-            st.caption(
-                "Unggah dokumen soal, jawaban acuan, dan beberapa jawaban siswa."
-            )
-            st.button(
-                "Buka upload file",
-                use_container_width=True,
-                key="dashboard_upload",
-                on_click=go_to_assessment,
-            )
-
-    if history:
-        st.write("")
-        st.markdown("### Aktivitas terbaru")
-        st.dataframe(
-            pd.DataFrame(history[:8]),
-            hide_index=True,
-            use_container_width=True,
-        )
+    st.markdown("<style>" + Path(__file__).with_name("dashboard.css").read_text() + "</style>", unsafe_allow_html=True)
+    with st.container(key="dashboard_shell"):
+        st.markdown('<h1 class="dash-heading">Ruang penilaian<span>.</span></h1>', unsafe_allow_html=True)
+        history = st.session_state["aes_history"]
+        last_record = latest_success(st.session_state["aes_latest"], st.session_state["aes_last_success"])
+        action_col, last_col = st.columns([1.18, 1], gap="medium")
+        with action_col:
+            with st.container(key="dashboard_start"):
+                paper = (Path(__file__).parent / "assets" / "dashboard-paper.svg").read_text()
+                st.markdown(
+                    '<div class="dash-start-head"><div class="dash-paper" aria-hidden="true">' + paper +
+                    '</div><h2>Penilaian baru</h2><p>Pilih cara memasukkan jawaban siswa.</p></div>',
+                    unsafe_allow_html=True,
+                )
+                st.button(
+                    "**Ketik jawaban**  \nSatu jawaban", icon=":material/edit_note:",
+                    key="dashboard_manual", use_container_width=True,
+                    on_click=go_to_assessment, args=("manual",),
+                )
+                st.button(
+                    "**Unggah dokumen**  \nSatu atau beberapa berkas", icon=":material/upload_file:",
+                    key="dashboard_upload", use_container_width=True,
+                    on_click=go_to_assessment, args=("upload",),
+                )
+        with last_col:
+            with st.container(key="dashboard_last"):
+                st.markdown('<div class="dash-last-heading">HASIL TERAKHIR</div>', unsafe_allow_html=True)
+                st.markdown(last_result_html(last_record), unsafe_allow_html=True)
+                if last_record is not None:
+                    foot_left, foot_right = st.columns([1.2, 1])
+                    with foot_left:
+                        st.caption(last_record.get("mode", "Penilaian"))
+                    with foot_right:
+                        if st.button("Lihat hasil →", key="dashboard_review", use_container_width=True):
+                            show_dashboard_result(last_record)
+        st.markdown(statistics_html(history), unsafe_allow_html=True)
+        head_left, head_right = st.columns([3, 1])
+        with head_left:
+            st.markdown('<h2 class="dash-activity-heading">Aktivitas terbaru</h2>', unsafe_allow_html=True)
+        with head_right:
+            st.button("Semua riwayat →", key="dashboard_history", use_container_width=True,
+                      on_click=set_page, args=("Riwayat Penilaian",))
+        st.markdown(activity_html(history), unsafe_allow_html=True)
+        st.caption("Riwayat sesi · hingga 100 penilaian terakhir")
 
 
 # ---------------------------------------------------------------------
@@ -1085,7 +1088,8 @@ elif page == "Penilaian Esai":
             )
             st.write("")
             manual_tab, upload_tab = st.tabs(
-                ["✍️ Input Manual", "⇧ Upload File"]
+                ["✍️ Input Manual", "⇧ Upload File"],
+                default="⇧ Upload File" if st.session_state["aes_input_method"] == "upload" else "✍️ Input Manual",
             )
 
             with manual_tab:
