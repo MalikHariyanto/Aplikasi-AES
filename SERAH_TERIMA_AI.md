@@ -32,8 +32,8 @@ Catatan ini menyatukan progres dari percakapan lanjutan aplikasi Streamlit (9–
 
 ### C. Status aplikasi Streamlit dari percakapan sebelumnya
 
-- Repository aplikasi: [MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES), branch `main`; HEAD yang diverifikasi 10 Desember: `4800cc23e36f7046781f836b3350d5d5433c9a1a` (pembaruan konten Dashboard, sidebar dan halaman lain dipertahankan).
-- Repository penelitian: [MalikHariyanto/Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring), branch `codex/aes-learning`; HEAD yang diverifikasi: `e1509b5b15dbc8892ad8c81e642096ab0069708d`.
+- Repository aplikasi: [MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES), branch `main`; commit kode aplikasi terakhir sebelum pembaruan dokumen serah terima: `4800cc23e36f7046781f836b3350d5d5433c9a1a` (pembaruan konten Dashboard, sidebar dan halaman lain dipertahankan).
+- Repository penelitian: [MalikHariyanto/Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring), branch `codex/aes-learning`; commit penelitian terakhir sebelum pembaruan dokumen serah terima: `e1509b5b15dbc8892ad8c81e642096ab0069708d`.
 - UI aplikasi memiliki Dashboard, Penilaian Esai, Riwayat Penilaian, dan Informasi Model; mendukung input manual, unggah PDF digital/DOCX/TXT, batch, empat skor rubrik, riwayat sesi, dan ekspor Excel. Skor: Isi 0–4; Organisasi, Kebahasaan, dan Mekanik masing-masing 0–2; total maksimum 10.
 - Model sasaran inferensi adalah S3 Residual LMF Kode 2; aplikasi tidak melakukan training ulang. Model privat berada di Hugging Face `Mahasena/AES-LMF`. Secrets menggunakan `HF_REPO_ID` dan `HF_TOKEN`; token hanya disimpan pada Secrets dan tidak boleh ditulis ke source/dokumen/chat.
 - Perubahan Dashboard terbaru tercatat 15 tes pytest lulus dengan satu warning reload NumPy pada harness AppTest; pemeriksaan browser headless dilakukan pada desktop dan layar 390×844. Bukti ini adalah QA UI, **bukan** bukti pemuatan bobot atau inferensi model.
@@ -327,7 +327,7 @@ Commit utama pada repository aplikasi:
 | \`dd1ffeea\` | Penyesuaian palet Emerald Sunset dan aksen tombol warm orange |
 | \`322ffa2e\` | Redesain navigasi dan kartu hasil agar mendekati referensi UI |
 
-Commit aplikasi terakhir yang diperiksa: [322ffa2e9ec25e34e3fd0d82cd70e3854a35ef5d](https://github.com/MalikHariyanto/Aplikasi-AES/commit/322ffa2e9ec25e34e3fd0d82cd70e3854a35ef5d).
+Commit UI Dashboard terbaru sebelum pembaruan dokumen serah terima: [4800cc23e36f7046781f836b3350d5d5433c9a1a](https://github.com/MalikHariyanto/Aplikasi-AES/commit/4800cc23e36f7046781f836b3350d5d5433c9a1a).\n\nCommit pembaruan dokumen serah terima: [3a36614c23fbf229e5bf3b739aa27fc6cdca19c0](https://github.com/MalikHariyanto/Aplikasi-AES/commit/3a36614c23fbf229e5bf3b739aa27fc6cdca19c0).
 
 ## 11. File sumber utama
 
