@@ -1,12 +1,52 @@
 # SERAH TERIMA AI — AES Workspace (Aplikasi Streamlit)
 
-**Pembaruan terakhir:** 9 Desember 2026  
+**Pembaruan terakhir:** 10 Desember 2026  
 **Repository aplikasi:** [MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES)  
 **Repository penelitian:** [MalikHariyanto/Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring)  
 **Serah terima penelitian:** [SERAH_TERIMA_AI.md](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md)  
 **Model Hub:** \`Mahasena/AES-LMF\` (repository privat Hugging Face)
 
 Dokumen ini menjadi catatan operasional untuk aplikasi. Repository Automated_Essay_Scoring tetap menjadi sumber utama riwayat penelitian, eksperimen, audit data, hasil evaluasi, dan keputusan model.
+
+
+
+## Pembaruan lintas-chat terbaru · 10 Desember 2026
+
+Catatan ini menyatukan progres dari percakapan lanjutan aplikasi Streamlit (9–10 Desember) dan percakapan skripsi/presentasi ini (10 Desember). Bagian bertanggal sebelumnya tetap dipertahankan sebagai riwayat; bagian ini menjadi status terbaru.
+
+### A. Keputusan revisi skripsi yang harus dipatuhi
+
+- Pengguna memutuskan menghilangkan **perbandingan S3 Residual LMF dengan varian S3 Concat** dari naskah, mulai Bab III dan seterusnya.
+- Cakupan revisi yang diminta pengguna: Bab III menghapus narasi eksperimen pembanding dan angka parameter varian S3 Concat yang ditampilkan untuk membandingkan; Bab IV menghapus Subbab 4.2.11 dan Tabel 4.22 beserta narasi/interpretasi yang menyatakan peningkatan terhadap Concat; Bab V menghapus klaim peningkatan S3 LMF dibanding S3 Concat. Perbarui daftar isi, daftar tabel, nomor subbab/tabel, dan rujukan silang setelah penghapusan.
+- **Jangan menghapus concatenation sebagai operasi internal arsitektur S3** apabila masih merupakan bagian dari implementasi final (fitur digabung lalu residual LMF diterapkan). Yang dihapus adalah eksperimen/hasil perbandingan Concat-vs-LMF, bukan komponen model final.
+- Pengguna sedang merevisi naskahnya sendiri. File hasil revisi AI bernama `Skripsi_Malik_Revisi_Tanpa_Perbandingan_Concat.docx` telah dipindahkan ke Trash Library dan salinan kerja lokal dihapus atas permintaan pengguna. **Jangan gunakan file tersebut sebagai naskah acuan atau lanjutkan edit dari sana.** Tunggu/ikuti file terbaru yang direvisi sendiri oleh pengguna. Naskah asli tidak diubah.
+- Istilah metode yang digunakan dalam skripsi/kode adalah **LMF (Residual Low-Rank Multimodal Fusion)**. Jangan membuat skenario eksperimen keempat atau mengembalikan perbandingan Concat sebagai hasil utama.
+
+### B. Presentasi sidang skripsi — Canva
+
+- Draft presentasi diperluas dari 12 menjadi **26 slide** untuk memperbanyak pemaparan hasil penelitian dan mengurangi paragraf panjang.
+- Canva design ID: `DAHdTUeyzu8`; transaction ID terakhir: `6249269300400759150`. Link yang digunakan dalam percakapan: https://www.canva.com/d/43yYR7fV4R6-meI
+- Materi hasil yang telah ditambahkan mencakup komposisi dataset/partisi, distribusi skor acuan, validasi silang dan refit, pooled OOF, metrik per trait, hasil uji per trait, grafik QWK, ketepatan kategori dan empat trait sekaligus, confusion matrix, baseline/AC2, analisis per soal dan sekolah, serta kalibrasi keluaran/alpha.
+- Draft **belum di-commit/final** dan masih perlu ditinjau pengguna. Terdapat halaman berjudul **“Residual LMF dibanding Varian Concat”** (page ID `PBvvcB3lxRHGrlRd`) di draft. Setelah keputusan revisi skripsi terbaru, halaman itu dan semua narasi Concat-vs-LMF harus dihapus atau diganti agar presentasi konsisten dengan naskah. Jangan commit deck sebelum pengguna meninjau dan menyetujuinya.
+- Angka presentasi harus dicocokkan lagi dengan naskah final yang telah direvisi pengguna; jangan menjadikan DOCX revisi AI yang telah dihapus sebagai sumber.
+
+### C. Status aplikasi Streamlit dari percakapan sebelumnya
+
+- Repository aplikasi: [MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES), branch `main`; HEAD yang diverifikasi 10 Desember: `4800cc23e36f7046781f836b3350d5d5433c9a1a` (pembaruan konten Dashboard, sidebar dan halaman lain dipertahankan).
+- Repository penelitian: [MalikHariyanto/Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring), branch `codex/aes-learning`; HEAD yang diverifikasi: `e1509b5b15dbc8892ad8c81e642096ab0069708d`.
+- UI aplikasi memiliki Dashboard, Penilaian Esai, Riwayat Penilaian, dan Informasi Model; mendukung input manual, unggah PDF digital/DOCX/TXT, batch, empat skor rubrik, riwayat sesi, dan ekspor Excel. Skor: Isi 0–4; Organisasi, Kebahasaan, dan Mekanik masing-masing 0–2; total maksimum 10.
+- Model sasaran inferensi adalah S3 Residual LMF Kode 2; aplikasi tidak melakukan training ulang. Model privat berada di Hugging Face `Mahasena/AES-LMF`. Secrets menggunakan `HF_REPO_ID` dan `HF_TOKEN`; token hanya disimpan pada Secrets dan tidak boleh ditulis ke source/dokumen/chat.
+- Perubahan Dashboard terbaru tercatat 15 tes pytest lulus dengan satu warning reload NumPy pada harness AppTest; pemeriksaan browser headless dilakukan pada desktop dan layar 390×844. Bukti ini adalah QA UI, **bukan** bukti pemuatan bobot atau inferensi model.
+- Masih belum terverifikasi: akses/pemuatan model privat di runtime, inferensi end-to-end, parity empat skor dengan notebook Kode 2, pengujian upload/batch/Excel menggunakan model aktual, benchmark cold start/RAM/latensi, persetujuan visual final pengguna, serta deployment aktif.
+- Cara menjalankan lokal yang tercatat: `streamlit run app.py`. Jangan mengirim atau meminta token HF melalui chat.
+
+### D. Langkah berikutnya
+
+1. Lanjutkan aplikasi dari branch dan commit yang terverifikasi; baca `SERAH_TERIMA_AI.md` ini serta README sebelum mengubah source.
+2. Jika melanjutkan naskah, minta/gunakan DOCX terbaru milik pengguna; jangan mengedit ulang file revisi AI yang sudah dihapus.
+3. Selaraskan presentasi 26 slide dengan keputusan tanpa perbandingan Concat-vs-LMF; hapus halaman perbandingan di Canva dan cek semua angka terhadap naskah final.
+4. Untuk aplikasi, lanjutkan smoke test model privat, parity dengan notebook Kode 2, pengujian input/upload/batch/Excel, benchmark, tinjauan visual pengguna, lalu verifikasi deployment.
+5. Jangan mengubah bobot, checkpoint, tokenizer, preprocessing, alpha, hyperparameter, atau hasil eksperimen tanpa permintaan dan evaluasi yang sesuai.
 
 ## Isi Dashboard mengikuti preview 06; bar kiri lama tetap · 9 Desember 2026
 
