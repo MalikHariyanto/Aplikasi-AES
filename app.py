@@ -12,6 +12,8 @@ from pypdf import PdfReader
 from inference import load_aes_inference
 from ui_results import result_html
 from dashboard_view import statistics_html, last_result_html, activity_html, latest_success
+from student_ui import render_student_upload, render_student_results, set_manual_question
+from student_batch import comparison_rows, student_totals
 
 
 # ---------------------------------------------------------------------
@@ -628,8 +630,7 @@ def init_session():
 
 
 def clear_manual_fields():
-    st.session_state["manual_question"] = ""
-    st.session_state["manual_reference"] = ""
+    set_manual_question()
     st.session_state["manual_answer"] = ""
 
 
@@ -754,6 +755,14 @@ def build_excel_report(records):
                 "Skor maksimum",
             ],
         ).to_excel(writer, index=False, sheet_name="Rincian Skor")
+        if records and all('teacher_scores' in r for r in records):
+            comparison = pd.DataFrame(comparison_rows(records))
+            comparison.to_excel(writer, index=False, sheet_name='Guru dan Model')
+            # Student identifiers are literal text even if an uploaded ID starts with '='.
+            for cell in writer.book['Guru dan Model']['A'][1:]:
+                cell.data_type = 's'
+            totals = student_totals(records)
+            pd.DataFrame([totals or {'guru':None,'model':None,'maksimum':100,'status':'Belum lengkap'}]).to_excel(writer,index=False,sheet_name='Total Siswa')
     output.seek(0)
     return output.getvalue()
 
@@ -856,6 +865,8 @@ def render_results_panel():
                 render_single_result(successful[0])
             else:
                 st.error(records[0].get("error", "Penilaian gagal."))
+        elif latest['mode'] == 'Satu siswa · 10 soal':
+            render_student_results(records)
         else:
             scores = [
                 record["prediction"]["total_category_score"]
@@ -1094,17 +1105,21 @@ elif page == "Penilaian Esai":
 
             with manual_tab:
                 st.write("")
+                st.selectbox('Nomor soal', list(range(1,11)), key='manual_question_number', on_change=set_manual_question)
+                set_manual_question()
                 question = st.text_area(
                     "Soal",
                     height=105,
                     placeholder="Masukkan pertanyaan atau instruksi soal…",
                     key="manual_question",
+                    disabled=True,
                 )
                 reference = st.text_area(
                     "Kunci jawaban / jawaban acuan",
                     height=125,
                     placeholder="Masukkan jawaban acuan yang digunakan untuk soal ini…",
                     key="manual_reference",
+                    disabled=True,
                 )
                 answer = st.text_area(
                     "Jawaban siswa",
@@ -1174,160 +1189,7 @@ elif page == "Penilaian Esai":
                                     st.code(str(exc))
 
             with upload_tab:
-                st.write("")
-                st.markdown("**1. Dokumen soal dan jawaban acuan**")
-                question_file_col, reference_file_col = st.columns(2)
-
-                with question_file_col:
-                    question_file = st.file_uploader(
-                        "File soal",
-                        type=SUPPORTED_TYPES,
-                        accept_multiple_files=False,
-                        help="Satu file PDF, DOCX, atau TXT. Maksimal 20 MB.",
-                        key="question_document",
-                    )
-                    if question_file:
-                        st.caption(
-                            f"✓ {question_file.name} · {question_file.size / 1024:.0f} KB"
-                        )
-
-                with reference_file_col:
-                    reference_file = st.file_uploader(
-                        "File kunci jawaban",
-                        type=SUPPORTED_TYPES,
-                        accept_multiple_files=False,
-                        help="Satu file PDF, DOCX, atau TXT. Maksimal 20 MB.",
-                        key="reference_document",
-                    )
-                    if reference_file:
-                        st.caption(
-                            f"✓ {reference_file.name} · {reference_file.size / 1024:.0f} KB"
-                        )
-
-                st.write("")
-                st.markdown("**2. Dokumen jawaban siswa**")
-                student_files = st.file_uploader(
-                    "Unggah satu atau beberapa file jawaban",
-                    type=SUPPORTED_TYPES,
-                    accept_multiple_files=True,
-                    help=(
-                        "Pilih beberapa dokumen sekaligus. Maksimal 20 MB per file "
-                        "dan 100 MB untuk seluruh dokumen."
-                    ),
-                    key="student_documents",
-                )
-
-                if student_files:
-                    student_total = sum(f.size for f in student_files)
-                    st.caption(
-                        f"{len(student_files)} dokumen dipilih · "
-                        f"{student_total / (1024 * 1024):.2f} MB"
-                    )
-                    with st.expander("Lihat daftar dokumen", expanded=True):
-                        for number, uploaded in enumerate(
-                            student_files, start=1
-                        ):
-                            st.write(
-                                f"{number}. {uploaded.name} "
-                                f"({uploaded.size / 1024:.0f} KB)"
-                            )
-
-                all_files = [
-                    f
-                    for f in [
-                        question_file,
-                        reference_file,
-                        *(student_files or []),
-                    ]
-                    if f is not None
-                ]
-                oversized = [
-                    f.name for f in all_files if f.size > MAX_FILE_BYTES
-                ]
-                total_size = sum(f.size for f in all_files)
-                too_large_total = total_size > MAX_BATCH_BYTES
-
-                if oversized:
-                    st.error(
-                        "File melebihi batas 20 MB: "
-                        + ", ".join(oversized)
-                    )
-                if too_large_total:
-                    st.error("Total ukuran dokumen melebihi batas 100 MB.")
-
-                can_process = (
-                    question_file is not None
-                    and reference_file is not None
-                    and bool(student_files)
-                    and not oversized
-                    and not too_large_total
-                )
-
-                st.markdown(
-                    '<div class="aes-drop-note">Format: PDF digital, DOCX, TXT. '
-                    'PDF hasil scan/foto belum didukung karena OCR belum tersedia.</div>',
-                    unsafe_allow_html=True,
-                )
-                st.write("")
-                process_files = st.button(
-                    "Proses seluruh dokumen",
-                    type="primary",
-                    use_container_width=True,
-                    disabled=not can_process,
-                    key="process_uploaded_files",
-                )
-
-                if process_files:
-                    hf_repo_id = get_setting(
-                        "HF_REPO_ID", "Mahasena/AES-LMF"
-                    )
-                    hf_token = get_setting("HF_TOKEN")
-                    if not hf_token:
-                        st.error(
-                            "HF_TOKEN belum diatur pada App settings → Secrets."
-                        )
-                    else:
-                        try:
-                            with st.spinner(
-                                "Membaca dokumen soal dan jawaban acuan…"
-                            ):
-                                question_text = extract_document(question_file)
-                                reference_text = extract_document(reference_file)
-
-                            if len(question_text.strip()) < 5:
-                                raise ValueError(
-                                    "Teks soal terlalu pendek atau tidak terbaca."
-                                )
-                            if len(reference_text.strip()) < 5:
-                                raise ValueError(
-                                    "Teks jawaban acuan terlalu pendek atau tidak terbaca."
-                                )
-
-                            scorer = get_scorer(hf_repo_id, hf_token)
-                            records = score_uploaded_batch(
-                                scorer,
-                                question_text,
-                                reference_text,
-                                student_files,
-                            )
-                            st.session_state["aes_latest"] = {
-                                "mode": "Upload file",
-                                "records": records,
-                            }
-                            add_history(records)
-                            good = sum(
-                                r["prediction"] is not None for r in records
-                            )
-                            st.success(
-                                f"Pemrosesan selesai: {good} dari {len(records)} "
-                                "dokumen berhasil dinilai."
-                            )
-                        except Exception as exc:
-                            st.error(
-                                "Dokumen soal atau jawaban acuan gagal diproses."
-                            )
-                            with st.expander("Detail teknis"):
-                                st.code(str(exc))
+                render_student_upload(get_scorer, get_setting, add_history)
 
     with result_col:
         render_results_panel()

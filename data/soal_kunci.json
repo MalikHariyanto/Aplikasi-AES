@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "bank_id": "63c1d30fc55021e8fcab8a43ea194e4c3ba72cb9329861053222bd6a72bf3c84",
+  "questions": [
+    {
+      "number": 1,
+      "question": "Soal 1. Apa yang dimaksud dengan poster? Jelaskan pengertian poster, lalu sebutkan di mana saja poster biasanya dipasang dan apa tujuannya.",
+      "reference": "Poster adalah media publikasi yang berisi perpaduan gambar dan tulisan untuk menyampaikan informasi, ajakan, atau imbauan kepada masyarakat. Poster biasanya dipasang di tempat yang mudah dilihat banyak orang, seperti sekolah, jalan raya, pusat perbelanjaan, dan tempat umum lainnya. Tujuan poster adalah memberikan informasi, mengajak masyarakat melakukan sesuatu, serta meningkatkan kesadaran terhadap suatu hal."
+    },
+    {
+      "number": 2,
+      "question": "Soal 2. Poster biasanya berisi gambar dan tulisan. Jelaskan mengapa gambar dan tulisan pada poster harus dibuat menarik, dan ceritakan apa yang akan terjadi jika poster tampak membosankan.",
+      "reference": "Gambar dan tulisan pada poster harus dibuat menarik agar dapat menarik perhatian orang yang melihatnya. Gambar yang sesuai dapat membantu pembaca memahami pesan, sedangkan tulisan yang jelas membuat informasi lebih mudah dibaca. Jika poster terlihat membosankan, orang mungkin tidak tertarik untuk melihat atau membacanya. Akibatnya, informasi dan ajakan yang disampaikan melalui poster tidak dapat diterima dengan baik oleh masyarakat."
+    },
+    {
+      "number": 3,
+      "question": "Soal 3. Apa yang dimaksud dengan slogan pada poster? Jelaskan fungsi slogan, lalu berikan satu contoh slogan beserta alasan mengapa slogan tersebut menarik.",
+      "reference": "Slogan adalah kalimat singkat, menarik, dan mudah diingat yang berisi ajakan, motivasi, atau pesan tertentu. Fungsi slogan pada poster adalah memperkuat pesan utama agar pembaca lebih mudah memahami dan mengingat informasi yang disampaikan. Contohnya adalah \"Bersih Sekolahku, Nyaman Belajarku!\". Slogan tersebut menarik karena menggunakan kata-kata sederhana, memiliki pesan positif, mudah diingat, serta mengajak seluruh siswa menjaga kebersihan lingkungan sekolah."
+    },
+    {
+      "number": 4,
+      "question": "Soal 4. Mengapa kalimat pada poster dibuat singkat dan mudah dipahami? Jelaskan alasanmu dan berikan contoh kalimat poster yang singkat tetapi jelas.",
+      "reference": "Kalimat pada poster dibuat singkat dan mudah dipahami agar pembaca dapat menangkap informasi dengan cepat. Poster biasanya ditempatkan di tempat umum sehingga orang yang melihatnya belum tentu memiliki banyak waktu untuk membaca. Kalimat yang terlalu panjang dapat membuat pembaca kesulitan memahami pesan. Contoh kalimat poster yang singkat tetapi jelas adalah \"Buanglah Sampah pada Tempatnya!\". Kalimat tersebut langsung menyampaikan ajakan menjaga kebersihan lingkungan."
+    },
+    {
+      "number": 5,
+      "question": "Soal 5. Jika kamu diminta membuat poster tentang menjaga kebersihan sekolah, informasi apa saja yang akan kamu tulis di dalamnya? Jelaskan alasan kamu memilih informasi tersebut.",
+      "reference": "Jika membuat poster tentang menjaga kebersihan sekolah, saya akan menuliskan beberapa informasi, seperti ajakan membuang sampah pada tempatnya, melaksanakan piket kelas, membersihkan halaman sekolah, dan menjaga kebersihan toilet. Saya juga akan menambahkan slogan \"Sekolah Bersih, Belajar Nyaman\". Informasi tersebut dipilih karena dapat mengingatkan siswa tentang pentingnya menjaga kebersihan. Dengan demikian, lingkungan sekolah menjadi lebih sehat, nyaman, dan menyenangkan untuk kegiatan belajar."
+    },
+    {
+      "number": 6,
+      "question": "Soal 6. Apa yang dimaksud dengan berita? Jelaskan pengertian berita, lalu berikan contoh peristiwa di sekitarmu yang bisa dijadikan berita.",
+      "reference": "Berita adalah laporan mengenai suatu peristiwa atau kejadian nyata yang disampaikan kepada masyarakat melalui media tertentu. Berita berisi informasi yang berdasarkan fakta dan dapat dibuktikan kebenarannya. Peristiwa yang dapat dijadikan berita biasanya memiliki nilai informasi bagi masyarakat. Contohnya adalah kegiatan kerja bakti di sekolah, perlombaan antarkelas, pelaksanaan upacara bendera, kegiatan sosial, atau peristiwa kecelakaan yang terjadi di lingkungan sekitar."
+    },
+    {
+      "number": 7,
+      "question": "Soal 7. Sebuah berita harus menjawab pertanyaan apa, siapa, di mana, kapan, mengapa, dan bagaimana. Jelaskan mengapa keenam pertanyaan itu penting untuk dijawab dalam sebuah berita.",
+      "reference": "Keenam pertanyaan dalam unsur 5W+1H penting karena membantu berita menyampaikan informasi secara lengkap dan jelas. Apa menjelaskan peristiwa yang terjadi, siapa menjelaskan orang yang terlibat, di mana menunjukkan lokasi kejadian, dan kapan menjelaskan waktu kejadian. Mengapa menjelaskan alasan atau penyebab peristiwa, sedangkan bagaimana menjelaskan proses terjadinya peristiwa. Dengan menjawab seluruh pertanyaan tersebut, pembaca dapat memahami isi berita tanpa kebingungan."
+    },
+    {
+      "number": 8,
+      "question": "Soal 8. Apa yang dimaksud dengan judul berita? Jelaskan fungsi judul berita dan bagaimana judul yang baik itu seharusnya dibuat.",
+      "reference": "Judul berita adalah bagian yang menunjukkan pokok informasi atau gambaran utama mengenai peristiwa yang diberitakan. Fungsi judul adalah menarik perhatian pembaca dan membantu pembaca mengetahui isi berita sebelum membaca keseluruhan teks. Judul berita yang baik harus dibuat singkat, jelas, menarik, dan sesuai dengan fakta yang terdapat dalam berita. Selain itu, judul tidak boleh berlebihan atau menyesatkan agar pembaca mendapatkan gambaran informasi yang benar."
+    },
+    {
+      "number": 9,
+      "question": "Soal 9. Berita harus berisi fakta, bukan karangan. Jelaskan apa akibatnya jika seseorang menyebarkan berita yang tidak benar, dan ceritakan apa yang sebaiknya kamu lakukan sebelum membagikan sebuah berita.",
+      "reference": "Menyebarkan berita yang tidak benar dapat menimbulkan kesalahpahaman, kepanikan, dan merugikan orang lain. Informasi palsu juga dapat membuat masyarakat kehilangan kepercayaan terhadap sumber berita. Sebelum membagikan sebuah berita, saya sebaiknya membaca isi berita secara lengkap, memeriksa sumber informasi, memastikan tanggal penerbitannya, dan membandingkannya dengan sumber terpercaya. Jika kebenarannya belum dapat dipastikan, saya tidak akan langsung membagikan berita tersebut kepada orang lain."
+    },
+    {
+      "number": 10,
+      "question": "Soal 10. Ceritakan sebuah kejadian di sekolahmu (misalnya lomba atau kerja bakti) dalam bentuk berita singkat  menggunakan bahasa Indonesia yang baik dan benar. Tuliskan siapa yang terlibat, apa yang terjadi, kapan, dan di mana kejadian itu berlangsung.",
+      "reference": "Pada hari Jumat, 13 November 2026, siswa kelas XI mengadakan kegiatan kerja bakti di lingkungan sekolah. Kegiatan tersebut diikuti oleh para siswa dan guru untuk membersihkan lingkungan sekolah. Para siswa bekerja sama menyapu halaman, membersihkan ruang kelas, merapikan taman, dan mengumpulkan sampah. Kegiatan kerja bakti ini bertujuan menciptakan lingkungan sekolah yang bersih, sehat, dan nyaman. Seluruh peserta mengikuti kegiatan dengan semangat dan penuh tanggung jawab."
+    }
+  ]
+}

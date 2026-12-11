@@ -1,12 +1,55 @@
 # SERAH TERIMA AI — AES Workspace (Aplikasi Streamlit)
 
-**Pembaruan terakhir:** 10 Desember 2026  
+**Pembaruan terakhir:** 11 Desember 2026
 **Repository aplikasi:** [MalikHariyanto/Aplikasi-AES](https://github.com/MalikHariyanto/Aplikasi-AES)  
 **Repository penelitian:** [MalikHariyanto/Automated_Essay_Scoring](https://github.com/MalikHariyanto/Automated_Essay_Scoring)  
 **Serah terima penelitian:** [SERAH_TERIMA_AI.md](https://github.com/MalikHariyanto/Automated_Essay_Scoring/blob/codex/aes-learning/SERAH_TERIMA_AI.md)  
 **Model Hub:** \`Mahasena/AES-LMF\` (repository privat Hugging Face)
 
 Dokumen ini menjadi catatan operasional untuk aplikasi. Repository Automated_Essay_Scoring tetap menjadi sumber utama riwayat penelitian, eksperimen, audit data, hasil evaluasi, dan keputusan model.
+
+## Satu siswa, sepuluh soal, pembanding guru–model · 11 Desember 2026
+
+Permintaan pengguna mengganti alur upload: bank10soal dan kunci disediakan
+aplikasi; cukup satuExcel siswa yang berisi10jawaban serta empat skor guru.
+Input manual memilih nomor1–10, soal/kunci terisi otomatis; jawaban tetap diketik.
+Layout dua panel, sidebar, warna, donut dan empat rubrik dipertahankan. File
+ui_theme.css/dashboard.css/ui_results.py/model.py/inference.py tidak diubah.
+
+Bank data/soal_kunci.json berisi hanya10soal/kunci dan Bank_IDchecksum, tanpa
+jawaban/nilai/identitas siswa. Diambil persis dari pasangan soal/kunci siswa
+demo pada laporan Kode2; sumber memiliki variasi penulisan soal, sehingga
+Bank_ID mengikat template ke teks bank yang sama. Pengguna mengizinkan bank
+disediakan di program. Satu siswa uji dengan10jawaban dipilih dan dianonimkan
+menjadi SISWA_UJI_001; file demo asli hanya disimpan privat, tidak masukgit.
+
+student_batch.py memvalidasi satuID,10nomorunik1–10,jawaban,skorinteger sesuai
+rubrik0–4/0–2 (nol sah),Bank_ID,file20MB dan isiExcel50MB. Skor guru hanya
+menjadi metadata pembanding; setiap predict menerima(soalnomoritu,kunci,jawaban).
+Tidak memakai prediksi lamaExcel04, training/refit ulang, atau mengubah tokenisasi.
+Model tetap checkpoint refitEMA S3LMF lewat loader lama. Kesamaan prediksi
+checkpointprivat dengan notebook belum diuji pada tugas ini.
+
+student_ui.py menampilkan satuuploaderXLSX,template,previewsoal/kunci,hasilsoal
+terpilih dan tabelguru/model4rubrik+total10. Total siswa100 ditampilkan hanya
+jika10inferensi sukses; partialfailure tidak menghasilkan total lengkap.
+Pergantian berkas membatalkan hasil batch sebelumnya. Skor kontinu tetap
+hanya pada rincian tertutup seperti sebelumnya. Excel menambah Guru dan Model
+serta Total Siswa di samping Ringkasan/Rincian Skor. Riwayat sesi mencatat soal
+sebagai unitjawaban, bukan10siswa. Demo dari testhistoris bukan evaluasiindependen.
+
+Template dapat diunduh dari aplikasi. Converter tools/prepare_student_demo.py
+membaca Excel04privat dan menulis bankpublik + demoanonimprivat. Jangan menambah
+demo jawaban asli kegit tanpa izin publikasi data khusus. Source model dan
+checkpoint tidak berubah; tidak ada klaimdeployment atau pemuatanmodelberhasil.
+
+26tespytestlulus: validator, nol,nomoracak,cocokbank,duplikat/multisiswa,
+formulaskor,partialfailure,spypredict membuktikan labeltidakdiberikan,perbandingan,
+totaldanExcel;15tesUIlama tetaplulus. Browser desktop1440 danmobile390:
+satuuploader,layouttanpaoverflow; screenshot hasil memakai fixtureteknis terpisah
+di/tmp, bukanprediksi modelpenelitian. Smoke testbobotprivat tetap diperlukan.
+
+---
 
 
 

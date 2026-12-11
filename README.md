@@ -19,30 +19,28 @@ Aplikasi Streamlit untuk penilaian esai otomatis menggunakan model S3 Residual L
 
 ### 1. Input manual
 
-Pengguna memasukkan:
-- Soal.
-- Kunci jawaban / jawaban acuan.
-- Jawaban siswa.
+Pilih nomor soal 1–10; soal dan kunci terisi otomatis dari bank aktif. Pengguna
+mengetik jawaban siswa. Susunan tiga teks inferensi tetap mengikuti model refit.
 
 Sistem menilai satu jawaban menggunakan \`scorer.predict(question, reference, answer)\`.
 
 ### 2. Upload file
 
-Pengguna mengunggah:
-- Satu file soal.
-- Satu file kunci jawaban / jawaban acuan.
-- Satu atau beberapa file jawaban siswa.
+Unggah **satu Excel .xlsx untuk satu siswa**, berisi tepat sepuluh jawaban soal
+1–10 dan empat skor guru per soal. Soal/kunci sudah tersedia di `data/soal_kunci.json`.
+Unduh template dari aplikasi, isi sheet `Jawaban Siswa`, dan pertahankan sheet
+`Identitas Bank`. Batas file20MB; identitas bank, ID siswa tunggal, nomor unik
+1–10, jawaban dan skor rubrik divalidasi sebelum model dimuat.
 
-Format yang didukung:
-- PDF digital yang memiliki lapisan teks.
-- DOCX.
-- TXT.
+Kolom: `ID_Siswa`, `Nomor_Soal`, `Jawaban`, `Skor_Isi`, `Skor_Organisasi`,
+`Skor_Kebahasaan`, `Skor_Mekanik`. Kategori nol sah. Skor guru adalah pembanding;
+tidak diberikan ke `scorer.predict`. Setiap jawaban dipasangkan dengan soal/kunci
+nomornya, kemudian diprediksi memakai checkpoint refit. Tidak ada training ulang.
 
-Batas aplikasi:
-- Maksimal 20 MB per file.
-- Maksimal 100 MB untuk seluruh file dalam satu batch.
-
-PDF hasil scan/foto belum didukung karena OCR belum disediakan. Dokumen DOCX dibaca dari paragraf dan tabel. Setiap jawaban siswa diproses satu per satu dengan soal dan jawaban acuan yang sama.
+File demo asli dari satu siswa test disiapkan privat untuk pengguna, bukan
+disertakan dalam repo. Converter `tools/prepare_student_demo.py` dapat membuat
+demo anonim dari laporan privat Excel04. Mengganti bank soal mengharuskan
+template/file siswa memiliki Bank_ID baru agar tidak tertukar.
 
 ## Output
 
@@ -52,9 +50,13 @@ Empat prediksi skor kontinu dikonversi ke kategori rubrik terdekat setelah clipp
 - Kebahasaan: 0–2.
 - Mekanik: 0–2.
 
-Jumlah skor kategori maksimum adalah 10.
+Jumlah skor kategori maksimum10per soal dan100untuk10soal. Hasil menampilkan
+skor guru versus model untuk setiap rubrik, total per soal, dan total siswa.
+Jika ada inferensi gagal, total siswa ditandai belum lengkap.
 
-Hasil dapat diunduh sebagai Excel dengan sheet Ringkasan dan Rincian Skor. Riwayat penilaian di versi ini hanya tersimpan sementara selama sesi aplikasi berjalan, bukan database permanen.
+Excel memuat Ringkasan, Rincian Skor, serta Guru dan Model dan Total Siswa untuk
+mode satu siswa. Riwayat tetap tersimpan sementara dalam sesi. Perbandingan pada
+siswa test yang pernah dipakai bukan pengujian independen baru.
 
 ## Konfigurasi Streamlit Community Cloud
 
